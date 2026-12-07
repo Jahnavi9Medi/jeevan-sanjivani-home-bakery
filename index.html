@@ -10,23 +10,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-ivory: #FAF6EF;
-      --bg-blush: #FBE6DF;
-      --bg-pistachio: #E6F2E6;
-      --bg-saffron-tint: #FEF1D6;
-      --bg-lavender: #F2ECF9;
+      --bg-ivory: #FAF5EC;
+      --bg-blush: #FADCD3;
+      --bg-pistachio: #DCEEE0;
+      --bg-saffron-tint: #FDE9C4;
+      --bg-lavender: #ECE2F7;
       --surface-white: #FFFFFF;
 
-      --sage-deep: #244735;
-      --sage-mid: #3B6E53;
-      --terracotta: #D9653B;
-      --saffron: #E59B24;
-      --berry: #C24666;
-      --cocoa: #5C3828;
+      --sage-deep: #214533;
+      --sage-mid: #386B50;
+      --terracotta: #D95D34;
+      --saffron: #E5961E;
+      --berry: #C23E61;
+      --cocoa: #593322;
 
-      --text-ink: #1C2921;
-      --text-soft: #4D5E54;
-      --border-soft: rgba(36, 71, 53, 0.14);
+      --text-ink: #1B2920;
+      --text-soft: #485B50;
+      --border-soft: rgba(33, 69, 51, 0.15);
 
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -36,8 +36,8 @@
       --radius-lg: 30px;
       --radius-full: 9999px;
 
-      --shadow-soft: 0 14px 36px rgba(36, 71, 53, 0.08);
-      --shadow-hover: 0 22px 46px rgba(217, 101, 59, 0.18);
+      --shadow-soft: 0 14px 36px rgba(33, 69, 51, 0.09);
+      --shadow-hover: 0 22px 46px rgba(217, 93, 52, 0.2);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -73,28 +73,23 @@
       position: absolute;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.75;
-      animation: sweetFloat 7s ease-in-out infinite alternate;
+      opacity: 0.85;
+      animation: sweetFloat 6.5s ease-in-out infinite alternate;
     }
     @keyframes sweetFloat {
-      0% { transform: translateY(0px) rotate(-6deg); }
-      100% { transform: translateY(-16px) rotate(8deg); }
+      0% { transform: translateY(0px) rotate(-7deg); }
+      100% { transform: translateY(-16px) rotate(9deg); }
     }
 
     /* Confetti Canvas */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 150;
-    }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 150; }
 
     /* Sticky Navigation */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 90;
-      background-color: rgba(250, 246, 239, 0.92);
+      background-color: rgba(250, 245, 236, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
     }
@@ -134,7 +129,7 @@
       border-radius: var(--radius-full);
       background: var(--bg-saffron-tint);
       color: var(--cocoa);
-      border: 1.5px solid rgba(229, 155, 36, 0.4);
+      border: 1.5px solid rgba(229, 150, 30, 0.45);
       transition: transform 0.2s var(--ease-spring);
     }
     .sound-btn:hover { transform: scale(1.04); }
@@ -146,7 +141,7 @@
       background: linear-gradient(135deg, var(--sage-deep), var(--sage-mid));
       padding: 10px 20px;
       border-radius: var(--radius-full);
-      box-shadow: 0 6px 16px rgba(36, 71, 53, 0.2);
+      box-shadow: 0 6px 16px rgba(33, 69, 51, 0.22);
       transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
     }
     .header-cta:hover { transform: translateY(-2px); background: linear-gradient(135deg, var(--terracotta), var(--berry)); }
@@ -182,12 +177,12 @@
     .section-intro { font-size: 16.5px; color: var(--text-soft); max-width: 58ch; margin-top: 14px; }
 
     /* ==========================================================================
-       1. COLOURFUL HERO SECTION
+       1. COLOURFUL EDITORIAL HERO SECTION
        ========================================================================== */
     .hero {
       position: relative;
       padding-block: clamp(54px, 7.5vw, 96px);
-      background: linear-gradient(135deg, var(--bg-ivory) 0%, var(--bg-saffron-tint) 42%, var(--bg-blush) 76%, var(--bg-pistachio) 100%);
+      background: linear-gradient(135deg, var(--bg-ivory) 0%, var(--bg-saffron-tint) 38%, var(--bg-blush) 72%, var(--bg-pistachio) 100%);
       border-bottom: 1px solid var(--border-soft);
       overflow: hidden;
     }
@@ -214,10 +209,10 @@
       font-weight: 700;
       padding: 14px 28px;
       border-radius: var(--radius-full);
-      box-shadow: 0 10px 24px rgba(217, 101, 59, 0.28);
+      box-shadow: 0 10px 24px rgba(217, 93, 52, 0.3);
       transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(194, 70, 102, 0.35); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(194, 62, 97, 0.36); }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -262,26 +257,26 @@
     @keyframes gentleBob { 0% { transform: translateY(0px); } 100% { transform: translateY(-8px); } }
 
     /* ==========================================================================
-       2. INTERACTIVE 360° 3D CELEBRATION CAKE SHOWCASE (#cake-3d)
+       2. PRETTY & PURPOSEFUL 360° LIVE CAKE STUDIO (#cake-3d)
        ========================================================================== */
     .cake3d-section {
       position: relative;
       padding-block: clamp(64px, 8vw, 104px);
-      background: linear-gradient(135deg, var(--bg-lavender) 0%, var(--bg-ivory) 50%, var(--bg-pistachio) 100%);
+      background: linear-gradient(135deg, var(--bg-lavender) 0%, var(--bg-blush) 48%, var(--bg-saffron-tint) 100%);
       border-bottom: 1px solid var(--border-soft);
       overflow: hidden;
     }
     .cake3d-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 0.95fr 1.05fr;
       gap: clamp(28px, 5vw, 60px);
       align-items: center;
     }
     .cake-stage {
-      background: radial-gradient(circle at center, #FFFFFF 0%, #F7EFE5 100%);
-      border: 2px solid rgba(194, 70, 102, 0.2);
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FFF4E8 58%, #F7DFD6 100%);
+      border: 2px solid rgba(194, 62, 97, 0.25);
       border-radius: var(--radius-lg);
-      height: 410px;
+      height: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -304,150 +299,59 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--sage-deep);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     }
-    .angle-readout {
+    .live-badge {
       position: absolute;
       top: 16px;
       right: 16px;
-      background: var(--sage-deep);
-      color: #FDE68A;
-      padding: 5px 12px;
+      background: linear-gradient(135deg, var(--berry), var(--terracotta));
+      color: #FFFFFF;
+      padding: 5px 13px;
       border-radius: var(--radius-full);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .cake-stage-caption {
+      position: absolute;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sage-deep);
     }
 
-    /* 3D CSS Cake Assembly */
-    .cake-3d-rig {
-      position: relative;
-      width: 240px;
-      height: 250px;
-      transform-style: preserve-3d;
-      transform: rotateX(-16deg) rotateY(25deg);
-      transition: transform 0.08s linear;
-    }
-    .cake-plate {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      width: 250px;
-      height: 250px;
-      margin-left: -125px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #FFFFFF 55%, #E6DEC8 100%);
-      border: 4px solid #D4AF37;
-      transform: rotateX(90deg) translateZ(-115px);
-      box-shadow: 0 18px 36px rgba(36, 71, 53, 0.22);
-    }
-    .cake-tier {
-      position: absolute;
-      left: 50%;
-      border-radius: 50%;
-      transform-style: preserve-3d;
-    }
-    /* Bottom Tier */
-    .tier-bottom {
-      bottom: 24px;
-      width: 196px;
-      height: 92px;
-      margin-left: -98px;
-      border-radius: 98px / 30px;
-      background: linear-gradient(90deg, var(--tier-dark, #C85272), var(--tier-main, #F497B0) 45%, var(--tier-dark, #C85272));
-      box-shadow: inset 0 -12px 18px rgba(0,0,0,0.14);
-    }
-    .tier-bottom::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--tier-top, #FAD0DC);
-    }
-    /* Cream Drip Scallops */
-    .tier-bottom::after {
-      content: "● ● ● ● ● ● ● ● ● ●";
-      position: absolute;
-      bottom: 6px;
-      left: 8px;
-      right: 8px;
-      text-align: center;
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: #FFFDF9;
-      text-shadow: 0 2px 3px rgba(0,0,0,0.15);
-    }
-    /* Top Tier */
-    .tier-top {
-      bottom: 104px;
-      width: 136px;
-      height: 76px;
-      margin-left: -68px;
-      border-radius: 68px / 24px;
-      background: linear-gradient(90deg, var(--tier-dark, #C85272), var(--tier-main, #F497B0) 50%, var(--tier-dark, #C85272));
-      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
-    }
-    .tier-top::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--tier-top, #FAD0DC);
-    }
-    .tier-top::after {
-      content: "✦ ✿ ✦ ✿ ✦";
-      position: absolute;
-      top: 34px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 12px;
-      color: #FFF9E6;
-      letter-spacing: 4px;
-    }
-
-    /* Interactive Candles */
-    .candles-row {
-      position: absolute;
-      bottom: 168px;
-      left: 50%;
-      transform: translateX(-50%);
+    /* Pretty Sculpted 3D Cake SVG Turntable */
+    .cake-turntable {
+      width: 280px;
+      height: 290px;
       display: flex;
-      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
-    .candle {
-      width: 9px;
-      height: 38px;
-      border-radius: 4px;
-      background: repeating-linear-gradient(45deg, #FFF, #FFF 4px, #E59B24 4px, #E59B24 8px);
-      position: relative;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    .cake-turntable svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 20px 26px rgba(89, 51, 34, 0.22));
     }
-    .flame {
-      position: absolute;
-      top: -16px;
-      left: 50%;
-      width: 10px;
-      height: 15px;
-      margin-left: -5px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      background: radial-gradient(circle at 50% 70%, #FFF7AE 10%, #FFAE00 60%, #FF4500 100%);
-      box-shadow: 0 0 14px #FFAE00, 0 0 24px rgba(255, 174, 0, 0.7);
-      animation: flicker 0.35s ease-in-out infinite alternate;
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flameDance 0.4s ease-in-out infinite alternate;
       transition: opacity 0.3s, transform 0.3s;
     }
-    .flame.is-out { opacity: 0; transform: scale(0); }
-    @keyframes flicker {
-      0% { transform: scale(1) rotate(-3deg); }
-      100% { transform: scale(1.12) rotate(3deg); }
+    .candle-flame.is-out { opacity: 0; transform: scale(0); }
+    @keyframes flameDance {
+      0% { transform: scale(1) rotate(-4deg); }
+      100% { transform: scale(1.15) rotate(4deg); }
     }
 
-    .cake3d-controls { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
+    .cake3d-controls { display: flex; flex-direction: column; gap: 18px; margin-top: 20px; }
     .swatch-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .swatch-btn {
       display: inline-flex;
@@ -460,11 +364,11 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--text-ink);
-      transition: transform 0.2s var(--ease-spring), border-color 0.2s;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
     }
-    .swatch-btn:hover { transform: translateY(-2px); border-color: var(--sage-deep); }
-    .swatch-btn.is-active { border-color: var(--sage-deep); background: var(--bg-saffron-tint); }
-    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .swatch-btn:hover { transform: translateY(-2px); border-color: var(--terracotta); }
+    .swatch-btn.is-active { border-color: var(--sage-deep); background: var(--bg-saffron-tint); box-shadow: 0 6px 14px rgba(33, 69, 51, 0.12); }
+    .swatch-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
 
     /* ==========================================================================
        3. ABOUT US / OUR STORY (#about)
@@ -476,7 +380,7 @@
     .about-visual__frame:hover img { transform: scale(1.04); }
     .about-caption-card {
       background: linear-gradient(135deg, var(--bg-saffron-tint), var(--bg-blush));
-      border: 1px solid rgba(217, 101, 59, 0.22);
+      border: 1px solid rgba(217, 93, 52, 0.24);
       border-radius: var(--radius-md);
       padding: 20px 24px;
       margin-top: -38px;
@@ -503,7 +407,7 @@
        ========================================================================== */
     .studio-section {
       padding-block: clamp(64px, 8vw, 104px);
-      background: linear-gradient(135deg, var(--bg-blush) 0%, var(--bg-saffron-tint) 100%);
+      background: linear-gradient(135deg, var(--bg-blush) 0%, var(--bg-saffron-tint) 50%, var(--bg-pistachio) 100%);
       border-bottom: 1px solid var(--border-soft);
     }
     .studio-box {
@@ -511,7 +415,7 @@
       border-radius: var(--radius-lg);
       padding: clamp(26px, 4.5vw, 48px);
       box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(217, 101, 59, 0.22);
+      border: 1px solid rgba(217, 93, 52, 0.24);
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: clamp(24px, 4vw, 48px);
@@ -531,10 +435,10 @@
       transition: all 0.2s var(--ease-spring);
     }
     .choice-chip:hover { border-color: var(--terracotta); transform: translateY(-1px); }
-    .choice-chip.is-selected { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--surface-white); box-shadow: 0 6px 14px rgba(36, 71, 53, 0.2); }
+    .choice-chip.is-selected { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--surface-white); box-shadow: 0 6px 14px rgba(33, 69, 51, 0.22); }
 
     .studio-preview {
-      background: linear-gradient(155deg, var(--sage-deep), #1A3628);
+      background: linear-gradient(155deg, var(--sage-deep), #183627);
       color: var(--surface-white);
       border-radius: var(--radius-md);
       padding: 28px;
@@ -542,9 +446,9 @@
       flex-direction: column;
       gap: 16px;
     }
-    .studio-preview__badge { align-self: flex-start; background: rgba(255, 255, 255, 0.14); color: #FDE68A; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: var(--radius-full); }
+    .studio-preview__badge { align-self: flex-start; background: rgba(255, 255, 255, 0.16); color: #FDE68A; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: var(--radius-full); }
     .studio-preview h3 { font-family: var(--font-serif); font-size: 30px; line-height: 1.12; color: var(--surface-white); }
-    .studio-summary-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.88); padding-block: 10px; border-block: 1px solid rgba(255, 255, 255, 0.16); }
+    .studio-summary-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.9); padding-block: 10px; border-block: 1px solid rgba(255, 255, 255, 0.16); }
     .studio-summary-list strong { color: #FCD34D; }
 
     /* ==========================================================================
@@ -556,21 +460,21 @@
     .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn { padding: 9px 18px; border-radius: var(--radius-full); border: 1.5px solid var(--border-soft); background: var(--surface-white); color: var(--text-soft); font-size: 13.5px; font-weight: 600; transition: all 0.25s var(--ease-spring); }
     .filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
-    .filter-btn.is-active { background: var(--terracotta); border-color: var(--terracotta); color: var(--surface-white); box-shadow: 0 6px 16px rgba(217, 101, 59, 0.24); }
+    .filter-btn.is-active { background: var(--terracotta); border-color: var(--terracotta); color: var(--surface-white); box-shadow: 0 6px 16px rgba(217, 93, 52, 0.26); }
 
     .search-box { position: relative; min-width: 260px; }
     .search-box input { width: 100%; padding: 10px 18px; border-radius: var(--radius-full); border: 1.5px solid var(--border-soft); background: var(--surface-white); font-size: 14px; color: var(--text-ink); outline: none; }
-    .search-box input:focus { border-color: var(--sage-deep); box-shadow: 0 0 0 4px rgba(36, 71, 53, 0.08); }
+    .search-box input:focus { border-color: var(--sage-deep); box-shadow: 0 0 0 4px rgba(33, 69, 51, 0.08); }
 
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px; }
     .menu-card { background: var(--surface-white); border: 1px solid var(--border-soft); border-radius: var(--radius-md); overflow: hidden; transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), border-color 0.3s; }
-    .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: rgba(217, 101, 59, 0.42); }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: rgba(217, 93, 52, 0.45); }
     .menu-card.is-hidden { display: none; }
 
     .menu-card__media { position: relative; aspect-ratio: 4 / 3.3; background: var(--bg-saffron-tint); overflow: hidden; cursor: zoom-in; }
     .menu-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease-spring); }
     .menu-card:hover .menu-card__media img { transform: scale(1.07); }
-    .zoom-hint { position: absolute; bottom: 12px; right: 12px; background: rgba(255, 255, 255, 0.92); color: var(--sage-deep); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: var(--radius-full); opacity: 0; transform: translateY(6px); transition: all 0.25s var(--ease-spring); }
+    .zoom-hint { position: absolute; bottom: 12px; right: 12px; background: rgba(255, 255, 255, 0.94); color: var(--sage-deep); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: var(--radius-full); opacity: 0; transform: translateY(6px); transition: all 0.25s var(--ease-spring); }
     .menu-card:hover .zoom-hint { opacity: 1; transform: translateY(0); }
 
     .menu-card__content { padding: 18px 20px 22px; }
@@ -602,19 +506,49 @@
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 64px; }
     .review-card { background: var(--surface-white); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform 0.3s var(--ease-spring); }
     .review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
-    .review-card:nth-child(2) { background: var(--bg-saffron-tint); border-color: rgba(229, 155, 36, 0.35); }
+    .review-card:nth-child(2) { background: var(--bg-saffron-tint); border-color: rgba(229, 150, 30, 0.38); }
     .review-card__stars { color: var(--saffron); font-size: 17px; letter-spacing: 2px; }
     .review-card p { font-size: 15px; color: var(--text-ink); line-height: 1.6; }
     .review-card__author { font-size: 13px; font-weight: 700; color: var(--sage-deep); }
 
-    .visit-panel { background: linear-gradient(135deg, var(--surface-white) 0%, var(--bg-blush) 100%); border: 1px solid rgba(217, 101, 59, 0.22); border-radius: var(--radius-lg); padding: clamp(28px, 5vw, 54px); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(28px, 4vw, 56px); align-items: center; box-shadow: var(--shadow-soft); }
+    .visit-panel { background: linear-gradient(135deg, var(--surface-white) 0%, var(--bg-blush) 55%, var(--bg-saffron-tint) 100%); border: 1px solid rgba(217, 93, 52, 0.24); border-radius: var(--radius-lg); padding: clamp(28px, 5vw, 54px); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(28px, 4vw, 56px); align-items: center; box-shadow: var(--shadow-soft); }
     .visit-panel h2 { font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3.1rem); font-weight: 700; line-height: 1.12; color: var(--sage-deep); margin-bottom: 14px; }
     .visit-panel p { font-size: 15.5px; color: var(--text-soft); max-width: 50ch; margin-bottom: 24px; }
     .visit-details { background: var(--surface-white); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 24px; display: flex; flex-direction: column; gap: 14px; font-size: 14.5px; }
     .visit-details strong { display: block; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 2px; }
 
-    /* Footer */
-    .site-footer { background: var(--sage-deep); color: rgba(255, 255, 255, 0.9); padding-block: 44px 32px; }
+    /* Interactive Sweet Tasting Tray Footer */
+    .site-footer { background: linear-gradient(160deg, var(--sage-deep), #183627); color: rgba(255, 255, 255, 0.92); padding-block: 48px 32px; }
+    .sweet-tray {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .sweet-tray__title { font-family: var(--font-serif); font-size: 22px; color: #FDE68A; }
+    .sweet-tray__note { font-size: 13.5px; color: rgba(255, 255, 255, 0.85); margin-top: 2px; }
+    .sweet-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sweet-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease-spring), background-color 0.2s;
+    }
+    .sweet-pill:hover { transform: translateY(-3px) scale(1.04); background: rgba(217, 93, 52, 0.85); }
+
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
     .footer-brand { font-family: var(--font-serif); font-size: 27px; font-weight: 700; color: var(--surface-white); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; }
@@ -686,19 +620,18 @@
   <main>
     <!-- 1. COLOURFUL EDITORIAL HERO SECTION -->
     <section class="hero" id="home">
-      <div class="ambient-orb" style="width:340px;height:340px;background:rgba(217,101,59,0.18);top:-60px;right:8%;"></div>
-      <div class="ambient-orb" style="width:280px;height:280px;background:rgba(229,155,36,0.2);bottom:-40px;left:4%;animation-delay:2s;"></div>
+      <div class="ambient-orb" style="width:340px;height:340px;background:rgba(217,93,52,0.2);top:-60px;right:8%;"></div>
+      <div class="ambient-orb" style="width:280px;height:280px;background:rgba(229,150,30,0.22);bottom:-40px;left:4%;animation-delay:2s;"></div>
 
-      <!-- Floating Pastel Sweet Icons -->
-      <svg class="floating-sweet" style="top:18%;left:3%;width:44px;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M16 34h32l-4 20H20l-4-20z" fill="#E59B24"/>
-        <path d="M12 32c0-9 9-16 20-16s20 7 20 16H12z" fill="#F497B0"/>
-        <circle cx="32" cy="12" r="5" fill="#C24666"/>
+      <!-- Floating Pastel Cupcake & Kaju Katli Diamond Icons -->
+      <svg class="floating-sweet" style="top:16%;left:2.5%;width:46px;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M16 34h32l-4 20H20l-4-20z" fill="#E5961E"/>
+        <path d="M12 32c0-9 9-16 20-16s20 7 20 16H12z" fill="#F48FB1"/>
+        <circle cx="32" cy="12" r="5" fill="#C23E61"/>
       </svg>
-      <svg class="floating-sweet" style="bottom:14%;right:46%;width:40px;animation-delay:1.5s;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <ellipse cx="32" cy="24" rx="22" ry="9" fill="#9BC49E"/>
-        <rect x="12" y="29" width="40" height="6" rx="3" fill="#FFFDF9"/>
-        <ellipse cx="32" cy="40" rx="22" ry="9" fill="#9BC49E"/>
+      <svg class="floating-sweet" style="bottom:14%;right:46%;width:44px;animation-delay:1.5s;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,8 56,32 32,56 8,32" fill="#F8E7C9" stroke="#D4AF37" stroke-width="2.5"/>
+        <polygon points="32,16 48,32 32,48 16,32" fill="#FFFDF9" opacity="0.8"/>
       </svg>
 
       <div class="container">
@@ -713,7 +646,7 @@
             </p>
             <div class="hero__actions">
               <a href="#menu" class="btn-primary">Explore the Menu</a>
-              <a href="#cake-3d" class="btn-secondary">Spin 360° Cake 🎂</a>
+              <a href="#cake-3d" class="btn-secondary">Preview 360° Cake 🎂</a>
             </div>
 
             <div class="hero__meta-row">
@@ -749,55 +682,140 @@
       </div>
     </section>
 
-    <!-- 2. INTERACTIVE 360° ROTATABLE 3D CAKE SHOWCASE (#cake-3d) -->
+    <!-- 2. PRETTY & PURPOSEFUL 360° LIVE CAKE DESIGNER (#cake-3d) -->
     <section class="cake3d-section" id="cake-3d">
+      <!-- Floating Cupcake & Kaju Katli Accents -->
+      <svg class="floating-sweet" style="top:12%;right:4%;width:42px;animation-delay:0.8s;" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="32,8 56,32 32,56 8,32" fill="#FDE9C4" stroke="#D4AF37" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="4" fill="#D4AF37"/>
+      </svg>
+
       <div class="container">
         <div class="cake3d-grid reveal">
-          <div class="cake-stage" id="cakeStage" title="Drag left or right to rotate 360 degrees">
-            <span class="drag-badge">↔ Drag to Spin 360°</span>
-            <span class="angle-readout" id="angleReadout">25°</span>
+          <div class="cake-stage" id="cakeStage" title="Continuously rotating — drag left or right to inspect">
+            <span class="drag-badge">↻ Auto-Rotating 360° • Drag to Spin</span>
+            <span class="live-badge" id="cakeAngleBadge">LIVE PREVIEW</span>
 
-            <div class="cake-3d-rig" id="cakeRig">
-              <div class="cake-plate"></div>
-              <div class="cake-tier tier-bottom" id="tierBottom"></div>
-              <div class="cake-tier tier-top" id="tierTop"></div>
-              <div class="candles-row" id="candlesRow">
-                <div class="candle"><span class="flame"></span></div>
-                <div class="candle"><span class="flame"></span></div>
-                <div class="candle"><span class="flame"></span></div>
-              </div>
+            <div class="cake-turntable" id="cakeTurntable">
+              <!-- Sculpted Two-Tier Buttercream Celebration Cake Illustration -->
+              <svg viewBox="0 0 320 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="plateGrad" x1="30" y1="275" x2="290" y2="305" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFDF9"/>
+                    <stop offset="50%" stop-color="#F2E2BA"/>
+                    <stop offset="100%" stop-color="#D4AF37"/>
+                  </linearGradient>
+                  <linearGradient id="tierGrad" x1="55" y1="0" x2="265" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" id="gradDark1" stop-color="#C94E70"/>
+                    <stop offset="48%" id="gradMain" stop-color="#F7A1B8"/>
+                    <stop offset="100%" id="gradDark2" stop-color="#C94E70"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Gold Scalloped Cake Stand -->
+                <ellipse cx="160" cy="292" rx="126" ry="22" fill="url(#plateGrad)" stroke="#C69C2B" stroke-width="2.5"/>
+                <ellipse cx="160" cy="286" rx="116" ry="17" fill="#FFFFFF" opacity="0.85"/>
+
+                <!-- Bottom Tier -->
+                <path d="M62 184 C62 172, 258 172, 258 184 L258 266 C258 282, 62 282, 62 266 Z" fill="url(#tierGrad)"/>
+                <ellipse cx="160" cy="184" rx="98" ry="20" id="bottomTopFrosting" fill="#FDD5E0"/>
+
+                <!-- Glossy Cream Drips on Bottom Tier -->
+                <path d="M64 186 Q76 226 88 192 Q102 238 116 194 Q132 228 146 196 Q162 242 178 196 Q194 230 210 194 Q226 236 240 192 Q250 220 256 186" fill="#FFFDF9" opacity="0.92"/>
+
+                <!-- Piped Buttercream Rosettes & Gold Pearls (Bottom) -->
+                <g fill="#FFFDF9" stroke="#E8B4C4" stroke-width="1.2">
+                  <circle cx="80" cy="268" r="9"/>
+                  <circle cx="102" cy="272" r="9"/>
+                  <circle cx="125" cy="274" r="9"/>
+                  <circle cx="148" cy="275" r="9"/>
+                  <circle cx="172" cy="275" r="9"/>
+                  <circle cx="195" cy="274" r="9"/>
+                  <circle cx="218" cy="272" r="9"/>
+                  <circle cx="240" cy="268" r="9"/>
+                </g>
+                <g fill="#D4AF37">
+                  <circle cx="91" cy="245" r="3"/>
+                  <circle cx="125" cy="250" r="3"/>
+                  <circle cx="160" cy="252" r="3.5"/>
+                  <circle cx="195" cy="250" r="3"/>
+                  <circle cx="229" cy="245" r="3"/>
+                </g>
+
+                <!-- Top Tier -->
+                <path d="M94 106 C94 96, 226 96, 226 106 L226 176 C226 188, 94 188, 94 176 Z" fill="url(#tierGrad)"/>
+                <ellipse cx="160" cy="106" rx="66" ry="15" id="topTopFrosting" fill="#FDD5E0"/>
+
+                <!-- Top Tier Pearl Collar -->
+                <g fill="#FFFDF9">
+                  <circle cx="104" cy="178" r="6"/>
+                  <circle cx="120" cy="181" r="6"/>
+                  <circle cx="136" cy="183" r="6"/>
+                  <circle cx="152" cy="184" r="6"/>
+                  <circle cx="168" cy="184" r="6"/>
+                  <circle cx="184" cy="183" r="6"/>
+                  <circle cx="200" cy="181" r="6"/>
+                  <circle cx="216" cy="178" r="6"/>
+                </g>
+
+                <!-- Buttercream Floral Wreath on Top Tier -->
+                <g transform="translate(160, 142)">
+                  <circle cx="-26" cy="0" r="10" fill="#FFFDF9"/>
+                  <circle cx="-26" cy="0" r="4" fill="#E5961E"/>
+                  <circle cx="0" cy="4" r="12" fill="#FFFDF9"/>
+                  <circle cx="0" cy="4" r="5" fill="#D95D34"/>
+                  <circle cx="26" cy="0" r="10" fill="#FFFDF9"/>
+                  <circle cx="26" cy="0" r="4" fill="#E5961E"/>
+                </g>
+
+                <!-- Golden Celebration Topper & Candles -->
+                <g id="cakeTopperGroup">
+                  <!-- Decorative Gold Crown/Halo Topper -->
+                  <path d="M132 96 L142 74 L160 88 L178 74 L188 96 Z" fill="#E5961E" stroke="#FFFDF9" stroke-width="1.5"/>
+                  <!-- 3 Striped Birthday Candles -->
+                  <rect x="134" y="64" width="7" height="34" rx="3.5" fill="#FFFDF9" stroke="#D95D34" stroke-width="1.5"/>
+                  <rect x="156.5" y="58" width="7" height="40" rx="3.5" fill="#FFFDF9" stroke="#C23E61" stroke-width="1.5"/>
+                  <rect x="179" y="64" width="7" height="34" rx="3.5" fill="#FFFDF9" stroke="#D95D34" stroke-width="1.5"/>
+                  <!-- Flames -->
+                  <path class="candle-flame" d="M137.5 46 C142 53, 142 60, 137.5 62 C133 60, 133 53, 137.5 46 Z" fill="#FFAE00"/>
+                  <path class="candle-flame" d="M160 40 C164.5 47, 164.5 54, 160 56 C155.5 54, 155.5 47, 160 40 Z" fill="#FFAE00"/>
+                  <path class="candle-flame" d="M182.5 46 C187 53, 187 60, 182.5 62 C178 60, 178 53, 182.5 46 Z" fill="#FFAE00"/>
+                </g>
+              </svg>
             </div>
+
+            <span class="cake-stage-caption" id="cakeStageCaption">Strawberry Rose • Two-Tier Celebration Cake</span>
           </div>
 
           <div>
-            <span class="eyebrow">Interactive 360° Cake Studio</span>
-            <h2 class="section-heading">Spin & preview a two-tier celebration cake</h2>
+            <span class="eyebrow">360° Live Cake Customiser</span>
+            <h2 class="section-heading">Preview your two-tier cake from every angle</h2>
             <p class="section-intro">
-              Drag the cake on the left to inspect it from every angle, switch frosting palettes, or blow out the candles for a celebration burst.
+              Watch your cake rotate in real time (or drag to spin faster), pick a buttercream flavour palette, and send this exact look straight to Rashmi.
             </p>
 
             <div class="cake3d-controls">
               <div>
-                <span class="studio-step__label">Choose Frosting Palette</span>
+                <span class="studio-step__label">1. Select Buttercream Flavour & Shade</span>
                 <div class="swatch-row">
-                  <button class="swatch-btn is-active" data-top="#FAD0DC" data-main="#F497B0" data-dark="#C85272">
-                    <span class="swatch-dot" style="background:#F497B0;"></span> Strawberry Rose
+                  <button class="swatch-btn is-active" data-name="Strawberry Rose" data-top="#FDD5E0" data-main="#F7A1B8" data-dark="#C94E70">
+                    <span class="swatch-dot" style="background:#F7A1B8;"></span> Strawberry Rose
                   </button>
-                  <button class="swatch-btn" data-top="#D6EAD7" data-main="#8FC194" data-dark="#4B8552">
-                    <span class="swatch-dot" style="background:#8FC194;"></span> Pistachio Sage
+                  <button class="swatch-btn" data-name="Pistachio Cardamom" data-top="#DCF0DE" data-main="#8FC495" data-dark="#4B8552">
+                    <span class="swatch-dot" style="background:#8FC495;"></span> Pistachio Cardamom
                   </button>
-                  <button class="swatch-btn" data-top="#FCE5B4" data-main="#F2B84B" data-dark="#C48318">
-                    <span class="swatch-dot" style="background:#F2B84B;"></span> Saffron Rasmalai
+                  <button class="swatch-btn" data-name="Saffron Rasmalai" data-top="#FDE7B8" data-main="#F4BC4E" data-dark="#C48318">
+                    <span class="swatch-dot" style="background:#F4BC4E;"></span> Saffron Rasmalai
                   </button>
-                  <button class="swatch-btn" data-top="#A67B68" data-main="#6E4433" data-dark="#3E2318">
-                    <span class="swatch-dot" style="background:#6E4433;"></span> Belgian Cocoa
+                  <button class="swatch-btn" data-name="Belgian Ganache" data-top="#B08572" data-main="#734736" data-dark="#3E2318">
+                    <span class="swatch-dot" style="background:#734736;"></span> Belgian Ganache
                   </button>
                 </div>
               </div>
 
               <div class="hero__actions">
-                <button class="btn-primary" id="candleBtn">🕯️ Blow Out Candles</button>
-                <button class="btn-secondary" id="autoSpinBtn">↻ Auto-Spin: OFF</button>
+                <a id="cake3dWhatsappBtn" href="https://wa.me/917893773458?text=Hi%20Rashmi!%20I%20previewed%20the%20Strawberry%20Rose%20Two-Tier%20Celebration%20Cake%20on%20your%20360%C2%B0%20Cake%20Customiser%20and%20would%20love%20to%20enquire%20about%20it!" target="_blank" rel="noopener noreferrer" class="btn-primary">Send This Cake Design to Rashmi →</a>
+                <button class="btn-secondary" id="candleBtn">🕯️ Blow Out Candles</button>
               </div>
             </div>
           </div>
@@ -1443,9 +1461,22 @@
     </section>
   </main>
 
-  <!-- Minimal Footer -->
+  <!-- Interactive Sweet Tray Footer -->
   <footer class="site-footer">
     <div class="container">
+      <div class="sweet-tray">
+        <div>
+          <div class="sweet-tray__title">Before you go, tap a sweet treat from Rashmi’s counter:</div>
+          <div class="sweet-tray__note" id="sweetNote">Pick a Kaju Katli, Frosted Cupcake, Karachi Biscuit, or Coconut Laddoo for a tasting note!</div>
+        </div>
+        <div class="sweet-pills">
+          <button class="sweet-pill" data-note="❖ Kaju Katli — Silky cashew fudge cut into diamond slices with pure silver leaf for festive gifting.">❖ Kaju Katli</button>
+          <button class="sweet-pill" data-note="🧁 Frosted Cupcake — Soft vanilla & red-velvet sponge crowned with pastel buttercream swirls.">🧁 Frosted Cupcake</button>
+          <button class="sweet-pill" data-note="🍪 Karachi Biscuit — Crisp Hyderabadi tutti-frutti & roasted cashew shortbread baked in pure butter.">🍪 Karachi Biscuit</button>
+          <button class="sweet-pill" data-note="🥥 Coconut Laddoo — Warm cardamom-scented coconut laddoos rolled fresh for pujas & celebrations.">🥥 Coconut Laddoo</button>
+        </div>
+      </div>
+
       <div class="footer-inner">
         <span class="footer-brand">Jeevan Sanjivani Home Bakery</span>
         <div class="footer-links">
@@ -1479,33 +1510,23 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 0. Auto-Healing Image Loader (resolves spaces/parentheses & folder paths)
+      // 0. Auto-Healing Image Loader
       document.querySelectorAll('img[data-src]').forEach((img) => {
         const raw = img.getAttribute('data-src');
-        const candidates = [
-          './' + raw,
-          './' + encodeURI(raw),
-          './images/' + raw,
-          './images/' + encodeURI(raw),
-          raw
-        ];
+        const candidates = ['./' + raw, './' + encodeURI(raw), './images/' + raw, './images/' + encodeURI(raw), raw];
         let idx = 0;
-        const tryNext = () => {
-          if (idx < candidates.length) {
-            img.src = candidates[idx++];
-          }
-        };
+        const tryNext = () => { if (idx < candidates.length) img.src = candidates[idx++]; };
         img.addEventListener('error', tryNext);
         tryNext();
       });
 
-      // 1. Web Audio Bakery Sound Synthesizer (Zero external audio files)
+      // 1. Web Audio Bakery Sound Synthesizer
       let soundOn = true;
       const soundToggle = document.getElementById('soundToggle');
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       let ctx = null;
 
-      const playTone = (freq = 520, type = 'sine', duration = 0.12) => {
+      const playTone = (freq = 540, type = 'sine', duration = 0.12) => {
         if (!soundOn || !AudioCtx) return;
         if (!ctx) ctx = new AudioCtx();
         if (ctx.state === 'suspended') ctx.resume();
@@ -1564,26 +1585,29 @@
         });
       });
 
-      // 5. Interactive 360° Rotatable 3D Cake + Confetti
+      // 5. Continuously Rotating & Draggable 360° Pretty Cake + WhatsApp Sync
       const cakeStage = document.getElementById('cakeStage');
-      const cakeRig = document.getElementById('cakeRig');
-      const angleReadout = document.getElementById('angleReadout');
-      const tierBottom = document.getElementById('tierBottom');
-      const tierTop = document.getElementById('tierTop');
+      const cakeTurntable = document.getElementById('cakeTurntable');
+      const cakeStageCaption = document.getElementById('cakeStageCaption');
+      const cake3dWhatsappBtn = document.getElementById('cake3dWhatsappBtn');
       const candleBtn = document.getElementById('candleBtn');
-      const autoSpinBtn = document.getElementById('autoSpinBtn');
 
-      let rotY = 25;
+      let rotY = 0;
       let isDragging = false;
       let startX = 0;
-      let autoSpin = false;
       let candlesLit = true;
 
-      const renderCakeAngle = () => {
-        const normalized = ((Math.round(rotY) % 360) + 360) % 360;
-        cakeRig.style.transform = `rotateX(-16deg) rotateY(${rotY}deg)`;
-        angleReadout.textContent = `${normalized}°`;
+      const animateTurntable = () => {
+        if (!isDragging) rotY = (rotY + 0.45) % 360;
+        if (cakeTurntable) {
+          const rad = (rotY * Math.PI) / 180;
+          const tiltY = Math.sin(rad) * 14;
+          const bob = Math.cos(rad) * 4;
+          cakeTurntable.style.transform = `perspective(900px) rotateY(${tiltY}deg) translateY(${bob}px)`;
+        }
+        requestAnimationFrame(animateTurntable);
       };
+      requestAnimationFrame(animateTurntable);
 
       cakeStage?.addEventListener('pointerdown', (e) => {
         isDragging = true;
@@ -1594,38 +1618,30 @@
         if (!isDragging) return;
         const delta = e.clientX - startX;
         startX = e.clientX;
-        rotY += delta * 0.85;
-        renderCakeAngle();
+        rotY += delta * 1.4;
       });
       cakeStage?.addEventListener('pointerup', () => {
         if (isDragging) {
           isDragging = false;
-          playTone(540, 'sine', 0.08);
+          playTone(580, 'sine', 0.08);
         }
       });
 
-      setInterval(() => {
-        if (autoSpin && !isDragging) {
-          rotY += 1.5;
-          renderCakeAngle();
-        }
-      }, 24);
-
-      autoSpinBtn?.addEventListener('click', () => {
-        autoSpin = !autoSpin;
-        autoSpinBtn.textContent = autoSpin ? '↻ Auto-Spin: ON' : '↻ Auto-Spin: OFF';
-        playTone(600, 'triangle', 0.12);
-      });
-
+      // Swatch Palette Switcher -> Updates Cake SVG + WhatsApp Link
       document.querySelectorAll('.swatch-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('is-active'));
           btn.classList.add('is-active');
-          [tierBottom, tierTop].forEach((tier) => {
-            tier.style.setProperty('--tier-top', btn.dataset.top);
-            tier.style.setProperty('--tier-main', btn.dataset.main);
-            tier.style.setProperty('--tier-dark', btn.dataset.dark);
-          });
+          document.getElementById('gradDark1')?.setAttribute('stop-color', btn.dataset.dark);
+          document.getElementById('gradDark2')?.setAttribute('stop-color', btn.dataset.dark);
+          document.getElementById('gradMain')?.setAttribute('stop-color', btn.dataset.main);
+          document.getElementById('bottomTopFrosting')?.setAttribute('fill', btn.dataset.top);
+          document.getElementById('topTopFrosting')?.setAttribute('fill', btn.dataset.top);
+
+          const flavourName = btn.dataset.name;
+          cakeStageCaption.textContent = `${flavourName} • Two-Tier Celebration Cake`;
+          const msg = encodeURIComponent(`Hi Rashmi! I previewed the ${flavourName} Two-Tier Celebration Cake on your 360° Cake Customiser and would love to enquire about it!`);
+          cake3dWhatsappBtn.href = `https://wa.me/917893773458?text=${msg}`;
           playTone(680, 'sine', 0.12);
         });
       });
@@ -1636,26 +1652,19 @@
         const c = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const colors = ['#D9653B', '#E59B24', '#C24666', '#244735', '#F497B0'];
-        const pieces = Array.from({ length: 75 }, () => ({
+        const colors = ['#D95D34', '#E5961E', '#C23E61', '#214533', '#F7A1B8'];
+        const pieces = Array.from({ length: 80 }, () => ({
           x: canvas.width / 2,
           y: canvas.height / 2,
-          vx: (Math.random() - 0.5) * 14,
-          vy: (Math.random() - 0.8) * 14,
+          vx: (Math.random() - 0.5) * 15,
+          vy: (Math.random() - 0.8) * 15,
           size: Math.random() * 7 + 4,
           color: colors[Math.floor(Math.random() * colors.length)],
           life: 75
         }));
         const step = () => {
           c.clearRect(0, 0, canvas.width, canvas.height);
-          pieces.forEach((p) => {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.35;
-            p.life--;
-            c.fillStyle = p.color;
-            c.fillRect(p.x, p.y, p.size, p.size);
-          });
+          pieces.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--; c.fillStyle = p.color; c.fillRect(p.x, p.y, p.size, p.size); });
           if (pieces.some((p) => p.life > 0)) requestAnimationFrame(step);
           else c.clearRect(0, 0, canvas.width, canvas.height);
         };
@@ -1664,18 +1673,14 @@
 
       candleBtn?.addEventListener('click', () => {
         candlesLit = !candlesLit;
-        document.querySelectorAll('.flame').forEach((f) => f.classList.toggle('is-out', !candlesLit));
+        document.querySelectorAll('.candle-flame').forEach((f) => f.classList.toggle('is-out', !candlesLit));
         candleBtn.textContent = candlesLit ? '🕯️ Blow Out Candles' : '✨ Relight Candles';
         playTone(candlesLit ? 740 : 380, 'triangle', 0.18);
         if (!candlesLit) launchConfetti();
       });
 
       // 6. Interactive Flavour & Occasion Planner
-      const state = {
-        flavour: 'Saffron Rasmalai',
-        style: 'Classic Round Cake',
-        finish: 'Balanced Regular Sweetness'
-      };
+      const state = { flavour: 'Saffron Rasmalai', style: 'Classic Round Cake', finish: 'Balanced Regular Sweetness' };
       const updateStudio = () => {
         document.getElementById('previewTitle').textContent = `${state.flavour} • ${state.style}`;
         document.getElementById('prevFlavour').textContent = state.flavour;
@@ -1723,7 +1728,16 @@
       });
       searchInput?.addEventListener('input', applyFilters);
 
-      // 8. Image Lightbox
+      // 8. Interactive Sweet Tasting Tray in Footer
+      const sweetNote = document.getElementById('sweetNote');
+      document.querySelectorAll('.sweet-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          if (sweetNote) sweetNote.textContent = pill.dataset.note;
+          playTone(700, 'triangle', 0.14);
+        });
+      });
+
+      // 9. Image Lightbox
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightboxImg');
       const lightboxCaption = document.getElementById('lightboxCaption');
