@@ -8,21 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <style>
     :root {
       --bg-ivory: #FAF6EE;
-      --bg-cream: #F5EDE0;
-      --bg-blush: #F8E2DC;
-      --bg-pistachio: #E4EFE6;
-      --bg-caramel: #F9E9CE;
+      --bg-cream: #F4EBDD;
+      --bg-blush: #F8E0DA;
+      --bg-pistachio: #E2EFE5;
+      --bg-caramel: #F9E7C8;
       --surface-white: #FFFFFF;
 
       --sage-deep: #244735;
       --sage-mid: #3E6E54;
-      --olive-soft: #647A5E;
       --chocolate: #4A2B1D;
-      --chocolate-gloss: #683E2B;
+      --chocolate-mid: #6B402C;
       --caramel: #D68A38;
       --strawberry: #C94A6A;
       --terracotta: #D4623B;
@@ -55,7 +53,7 @@
     .container { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); position: relative; z-index: 2; }
 
     /* Scroll Reveal */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s var(--ease-spring), transform 0.75s var(--ease-spring); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease-spring), transform 0.7s var(--ease-spring); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     /* Ambient Orbs & Playful Floating Bakery Illustrations */
@@ -75,14 +73,13 @@
     .bakery-prop {
       position: absolute;
       z-index: 3;
-      pointer-events: auto;
       transition: transform 0.4s var(--ease-spring);
       filter: drop-shadow(0 10px 18px rgba(74, 43, 29, 0.14));
     }
-    .bakery-prop:hover { transform: scale(1.12) rotate(6deg); }
+    .bakery-prop:hover { transform: scale(1.14) rotate(6deg); }
     .float-slow { animation: floatSlow 6.5s ease-in-out infinite alternate; }
     .float-reverse { animation: floatReverse 7.5s ease-in-out infinite alternate; }
-    .sway-tool { transform-origin: 50% 10%; animation: swayTool 5.5s ease-in-out infinite alternate; }
+    .sway-tool { transform-origin: 50% 10%; animation: swayTool 5.2s ease-in-out infinite alternate; }
 
     @keyframes floatSlow {
       0% { transform: translateY(0px) rotate(-4deg); }
@@ -93,8 +90,8 @@
       100% { transform: translateY(8px) rotate(-5deg); }
     }
     @keyframes swayTool {
-      0% { transform: rotate(-9deg) translateY(0px); }
-      100% { transform: rotate(9deg) translateY(-8px); }
+      0% { transform: rotate(-10deg) translateY(0px); }
+      100% { transform: rotate(10deg) translateY(-8px); }
     }
 
     /* Confetti & Sprinkle Canvas */
@@ -105,7 +102,7 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background-color: rgba(250, 246, 238, 0.92);
+      background-color: rgba(250, 246, 238, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
     }
@@ -262,11 +259,11 @@
     .meta-stat strong { display: block; font-family: var(--font-serif); font-size: 25px; font-weight: 700; color: var(--sage-deep); line-height: 1.1; }
     .meta-stat span { font-size: 13px; color: var(--text-soft); }
 
-    /* Hero Right Stage: Floating 3D Rotating Cake + Authentic Photos */
+    /* Hero Right Showcase: Continuous 3D Rotating Cake + Authentic Photos */
     .hero__showcase {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 16px;
       align-items: center;
     }
@@ -274,26 +271,95 @@
       position: relative;
       height: 430px;
       border-radius: var(--radius-lg);
-      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, rgba(250, 246, 238, 0.65) 62%, rgba(248, 226, 220, 0.45) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(250, 246, 238, 0.72) 62%, rgba(248, 224, 218, 0.52) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       box-shadow: var(--shadow-soft);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 1100px;
     }
-    #heroCakeCanvas {
-      width: 100% !important;
-      height: 100% !important;
-      display: block;
+
+    /* True 3D CSS Layered Cylindrical Celebration Cake (Zero External CDN Failure) */
+    .cake3d-scene {
+      width: 220px;
+      height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-16deg);
+      animation: heroCakeFloat 5s ease-in-out infinite alternate;
       pointer-events: none;
     }
+    @keyframes heroCakeFloat {
+      0% { transform: rotateX(-15deg) translateY(4px); }
+      100% { transform: rotateX(-18deg) translateY(-10px); }
+    }
+    .cake3d-spinner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: heroCakeSpin 16s linear infinite;
+    }
+    @keyframes heroCakeSpin {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    /* Soft Floor Shadow */
+    .cake3d-shadow {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      width: 210px;
+      height: 210px;
+      margin-left: -105px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74, 43, 29, 0.25) 0%, rgba(74, 43, 29, 0) 70%);
+      transform: rotateX(90deg) translateZ(-108px);
+    }
+
+    /* Gold Pedestal Plate */
+    .cake3d-plate {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      width: 204px;
+      height: 204px;
+      margin-left: -102px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF9 58%, #EED9AA 88%, #D6A13C 100%);
+      border: 3px solid #D6A13C;
+      transform: rotateX(90deg) translateZ(-92px);
+      box-shadow: 0 8px 18px rgba(74, 43, 29, 0.16);
+    }
+
+    /* 3D Faceted Cylinder Tiers (built cleanly in JS) */
+    .cake-tier-ring {
+      position: absolute;
+      left: 50%;
+      transform-style: preserve-3d;
+    }
+    .cake-tier-cap {
+      position: absolute;
+      border-radius: 50%;
+      left: 50%;
+    }
+    .cake3d-candle-flame {
+      animation: candlePulse 0.35s ease-in-out infinite alternate;
+    }
+    @keyframes candlePulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.22); }
+    }
+
     .hero-cake-tag {
       position: absolute;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-soft);
       padding: 5px 14px;
@@ -307,7 +373,7 @@
 
     .hero-photo-stack {
       display: grid;
-      grid-template-rows: 1.15fr 0.85fr;
+      grid-template-rows: 1.1fr 0.9fr;
       gap: 16px;
       height: 430px;
     }
@@ -323,7 +389,7 @@
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 
     /* ==========================================================================
-       2. ABOUT US + 3D FLOATING CUPCAKE BESIDE IT (#about)
+       2. ABOUT US + FLOATING 3D CUPCAKE BESIDE IT (#about)
        ========================================================================== */
     .about-section {
       position: relative;
@@ -342,8 +408,8 @@
       position: absolute;
       top: -28px;
       right: -24px;
-      width: 112px;
-      height: 126px;
+      width: 114px;
+      height: 128px;
       z-index: 5;
       filter: drop-shadow(0 16px 24px rgba(74, 43, 29, 0.22));
       animation: cupcakeHover 5s ease-in-out infinite alternate;
@@ -359,7 +425,7 @@
     }
     @keyframes swirlBreath {
       0% { transform: scale(1); }
-      100% { transform: scale(1.05); }
+      100% { transform: scale(1.06); }
     }
 
     .about-caption-card {
@@ -387,7 +453,7 @@
     .about-pillar p { font-size: 13.5px; color: var(--text-soft); margin-top: 0; line-height: 1.5; }
 
     /* ==========================================================================
-       CHOCOLATE DRIP TRANSITION DIVIDER
+       MELTED BELGIAN CHOCOLATE DRIP TRANSITION DIVIDER
        ========================================================================== */
     .chocolate-drip-divider {
       position: relative;
@@ -396,22 +462,15 @@
       background: linear-gradient(135deg, var(--bg-blush) 0%, var(--bg-caramel) 100%);
       overflow: hidden;
     }
-    .chocolate-drip-divider svg {
-      width: 100%;
-      height: 76px;
-      display: block;
-    }
-    .drip-stretch {
-      transform-origin: top center;
-      animation: dripStretch 4.5s ease-in-out infinite alternate;
-    }
+    .chocolate-drip-divider svg { width: 100%; height: 78px; display: block; }
+    .drip-stretch { transform-origin: top center; animation: dripStretch 4.5s ease-in-out infinite alternate; }
     @keyframes dripStretch {
       0% { transform: scaleY(0.96); }
       100% { transform: scaleY(1.06); }
     }
 
     /* ==========================================================================
-       3. INTERACTIVE FLAVOUR & OCCASION PLANNER (#studio)
+       3. INTERACTIVE MIX & MATCH BAKE PLANNER (#studio)
        ========================================================================== */
     .studio-section {
       position: relative;
@@ -443,9 +502,15 @@
       font-size: 13.5px;
       font-weight: 600;
       transition: all 0.2s var(--ease-spring);
+      user-select: none;
     }
     .choice-chip:hover { border-color: var(--terracotta); transform: translateY(-1px); }
-    .choice-chip.is-selected { background: var(--sage-deep); border-color: var(--sage-deep); color: var(--surface-white); box-shadow: 0 6px 14px rgba(36, 71, 53, 0.2); }
+    .choice-chip.is-selected {
+      background: var(--sage-deep);
+      border-color: var(--sage-deep);
+      color: var(--surface-white);
+      box-shadow: 0 6px 14px rgba(36, 71, 53, 0.22);
+    }
 
     .studio-preview {
       background: linear-gradient(155deg, var(--chocolate), #361E13);
@@ -454,10 +519,10 @@
       padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
-    .studio-preview__badge { align-self: flex-start; background: rgba(255, 255, 255, 0.14); color: #FDE68A; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: var(--radius-full); }
-    .studio-preview h3 { font-family: var(--font-serif); font-size: 30px; line-height: 1.12; color: var(--surface-white); }
+    .studio-preview__badge { align-self: flex-start; background: rgba(255, 255, 255, 0.15); color: #FDE68A; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 5px 12px; border-radius: var(--radius-full); }
+    .studio-preview h3 { font-family: var(--font-serif); font-size: 29px; line-height: 1.12; color: var(--surface-white); }
     .studio-summary-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.9); padding-block: 10px; border-block: 1px solid rgba(255, 255, 255, 0.16); }
     .studio-summary-list strong { color: #FCD34D; }
 
@@ -478,9 +543,10 @@
     .filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
     .filter-btn.is-active { background: var(--terracotta); border-color: var(--terracotta); color: var(--surface-white); box-shadow: 0 6px 16px rgba(212, 98, 59, 0.24); }
 
-    .search-box { position: relative; min-width: 260px; }
-    .search-box input { width: 100%; padding: 10px 18px; border-radius: var(--radius-full); border: 1.5px solid var(--border-soft); background: var(--surface-white); font-size: 14px; color: var(--text-ink); outline: none; }
+    .search-box { position: relative; min-width: 270px; display: flex; align-items: center; }
+    .search-box input { width: 100%; padding: 10px 38px 10px 18px; border-radius: var(--radius-full); border: 1.5px solid var(--border-soft); background: var(--surface-white); font-size: 14px; color: var(--text-ink); outline: none; }
     .search-box input:focus { border-color: var(--sage-deep); box-shadow: 0 0 0 4px rgba(36, 71, 53, 0.08); }
+    .search-count { font-size: 12.5px; font-weight: 600; color: var(--text-soft); margin-bottom: 18px; }
 
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px; }
     .menu-card { background: var(--surface-white); border: 1px solid var(--border-soft); border-radius: var(--radius-md); overflow: hidden; transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), border-color 0.3s; }
@@ -508,18 +574,8 @@
       border-bottom: 1px solid var(--border-soft);
       overflow: hidden;
     }
-    .workshops-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-    }
-    .floating-whisk-wrap {
-      flex-shrink: 0;
-      width: 92px;
-      height: 110px;
-      filter: drop-shadow(0 12px 18px rgba(36, 71, 53, 0.14));
-    }
+    .workshops-header-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .floating-whisk-wrap { flex-shrink: 0; width: 92px; height: 110px; filter: drop-shadow(0 12px 18px rgba(36, 71, 53, 0.14)); }
     .workshops-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 36px; }
     .workshop-card { background: var(--surface-white); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 28px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform 0.3s var(--ease-spring), box-shadow 0.3s; }
     .workshop-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
@@ -533,7 +589,7 @@
     .workshop-link:hover { color: var(--terracotta); }
 
     /* ==========================================================================
-       6. THE BIRTHDAY CANDLE SURPRISE (BETWEEN WORKSHOPS/MENU & REVIEWS)
+       6. THE BIRTHDAY CANDLE SURPRISE (BETWEEN WORKSHOPS & REVIEWS)
        ========================================================================== */
     .birthday-moment-strip {
       position: relative;
@@ -543,9 +599,9 @@
       overflow: hidden;
     }
     .birthday-moment-card {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border: 1.5px solid rgba(201, 74, 106, 0.25);
       border-radius: var(--radius-lg);
@@ -610,7 +666,7 @@
       height: 38px;
       z-index: 25;
       cursor: pointer;
-      opacity: 0.72;
+      opacity: 0.78;
       transition: transform 0.35s var(--ease-spring), opacity 0.3s;
       animation: secretBob 4s ease-in-out infinite alternate;
     }
@@ -642,10 +698,7 @@
       transition: transform 0.45s var(--ease-spring), opacity 0.35s;
       max-width: 92vw;
     }
-    .discovery-toast.is-shown {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
+    .discovery-toast.is-shown { transform: translateX(-50%) translateY(0); opacity: 1; }
     .discovery-count {
       background: var(--caramel);
       color: var(--chocolate);
@@ -717,9 +770,9 @@
       </nav>
 
       <div class="header-actions">
-        <button class="sound-btn" id="soundToggle" aria-pressed="true">🔔 Chimes: ON</button>
+        <button type="button" class="sound-btn" id="soundToggle" aria-pressed="true">🔔 Chimes: ON</button>
         <a href="https://wa.me/917893773458?text=Hi%20Rashmi!%20I'd%20love%20to%20inquire%20about%20a%20bake%20from%20Jeevan%20Sanjivani%20Home%20Bakery." target="_blank" rel="noopener noreferrer" class="header-cta">Get in Touch</a>
-        <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
       </div>
     </div>
 
@@ -790,13 +843,18 @@
           <!-- Right Showcase: Continuous 3D Rotating Cake Centrepiece + Real Bakes -->
           <div class="hero__showcase reveal is-visible">
             <div class="hero-cake-pedestal" aria-label="Continuously rotating 3D celebration cake">
-              <canvas id="heroCakeCanvas"></canvas>
+              <div class="cake3d-scene">
+                <div class="cake3d-spinner" id="hero3DCakeRig">
+                  <div class="cake3d-shadow"></div>
+                  <div class="cake3d-plate"></div>
+                </div>
+              </div>
               <span class="hero-cake-tag">Handcrafted Celebration Cakes</span>
             </div>
 
             <div class="hero-photo-stack">
               <figure class="hero-photo">
-                <img data-src="WhatsApp Image 2026-12-07 at 18.57.44 (2).jpeg" alt="Two-tier celebration cake crafted by Jeevan Sanjivani Home Bakery" />
+                <img data-src="WhatsApp Image 2026-12-07 at 20.19.44(2).jpeg" alt="Two-tier celebration cake crafted by Jeevan Sanjivani Home Bakery" />
               </figure>
               <figure class="hero-photo">
                 <img data-src="WhatsApp Image 2026-12-07 at 20.19.45(1).jpeg" alt="Small-batch homemade marble biscuits" />
@@ -810,7 +868,7 @@
     <!-- 2. ABOUT US + FLOATING 3D CUPCAKE BESIDE IT (#about) -->
     <section class="about-section" id="about">
       <!-- Hidden Easter Egg #1 -->
-      <button class="secret-cupcake" style="bottom:26px;left:28px;" data-secret="A little sweetness goes a long way! Every sponge at Jeevan Sanjivani is baked fresh to order." aria-label="Hidden sweet cupcake surprise" title="You found a secret cupcake!">
+      <button type="button" class="secret-cupcake" style="bottom:26px;left:28px;" data-secret="A little sweetness goes a long way! Every sponge at Jeevan Sanjivani is baked fresh to order." aria-label="Hidden sweet cupcake surprise" title="You found a secret cupcake!">
         <svg viewBox="0 0 64 64" fill="none">
           <path d="M18 35h28l-4 19H22l-4-19z" fill="#D68A38"/>
           <path d="M14 33c0-9 8-16 18-16s18 7 18 16H14z" fill="#F48FB1"/>
@@ -844,7 +902,6 @@
                   <ellipse cx="70" cy="84" rx="44" ry="18" fill="url(#frosting3D)"/>
                   <ellipse cx="70" cy="67" rx="34" ry="15" fill="url(#frosting3D)"/>
                   <path d="M46 56 C46 38, 70 26, 74 18 C76 30, 94 40, 94 56 C94 64, 46 64, 46 56 Z" fill="url(#frosting3D)"/>
-                  <!-- Glossy Highlight -->
                   <path d="M44 78 Q55 72 68 74" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
                   <path d="M52 60 Q62 55 72 57" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
                 </g>
@@ -910,7 +967,6 @@
           </linearGradient>
         </defs>
         <path class="drip-stretch" fill="url(#chocoDripGrad)" d="M0,0 L1440,0 L1440,22 C1410,22 1405,64 1385,64 C1365,64 1360,26 1330,26 C1300,26 1292,78 1270,78 C1248,78 1242,20 1200,20 C1160,20 1152,54 1132,54 C1112,54 1104,24 1060,24 C1018,24 1008,82 984,82 C960,82 952,22 908,22 C866,22 858,60 836,60 C814,60 806,20 760,20 C715,20 706,74 682,74 C658,74 650,24 606,24 C562,24 552,58 530,58 C508,58 500,20 456,20 C412,20 402,80 378,80 C354,80 346,24 302,24 C258,24 248,62 226,62 C204,62 196,20 152,20 C108,20 98,70 76,70 C54,70 44,24 0,24 Z"/>
-        <!-- Glossy Chocolate Sheen Highlights -->
         <path d="M72 34 Q76 58 80 34 M374 36 Q378 66 382 36 M678 34 Q682 60 686 34 M980 36 Q984 68 988 36 M1266 34 Q1270 64 1274 34" stroke="#8C5840" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
       </svg>
     </div>
@@ -932,37 +988,37 @@
             <span class="eyebrow">Interactive Bake Planner</span>
             <h2 class="section-heading" style="font-size: clamp(2rem, 3.6vw, 2.9rem);">Mix & match your celebration bake</h2>
             <p style="font-size: 15px; color: var(--text-soft); margin-top: 8px;">
-              Tap through the options below to build your flavour combination before chatting with Rashmi.
+              Tap any option below to customize your flavour combination and share it directly with Rashmi.
             </p>
 
             <div class="studio-step">
               <span class="studio-step__label">1. Pick a Flavour Profile</span>
               <div class="chip-group" data-group="flavour">
-                <button class="choice-chip is-selected" data-val="Saffron Rasmalai">Saffron Rasmalai</button>
-                <button class="choice-chip" data-val="Belgian Dark Chocolate">Belgian Dark Chocolate</button>
-                <button class="choice-chip" data-val="Fresh Strawberry Berry">Fresh Strawberry Berry</button>
-                <button class="choice-chip" data-val="Golden Pineapple">Golden Pineapple</button>
-                <button class="choice-chip" data-val="Almond Semolina (Rava)">Almond Semolina (Rava)</button>
+                <button type="button" class="choice-chip is-selected" data-val="Saffron Rasmalai">Saffron Rasmalai</button>
+                <button type="button" class="choice-chip" data-val="Belgian Dark Chocolate">Belgian Dark Chocolate</button>
+                <button type="button" class="choice-chip" data-val="Fresh Strawberry Berry">Fresh Strawberry Berry</button>
+                <button type="button" class="choice-chip" data-val="Golden Pineapple">Golden Pineapple</button>
+                <button type="button" class="choice-chip" data-val="Almond Semolina (Rava)">Almond Semolina (Rava)</button>
               </div>
             </div>
 
             <div class="studio-step">
               <span class="studio-step__label">2. Choose Format & Style</span>
               <div class="chip-group" data-group="style">
-                <button class="choice-chip is-selected" data-val="Classic Round Cake">Classic Round Cake</button>
-                <button class="choice-chip" data-val="Two-Tier Milestone Cake">Two-Tier Milestone Cake</button>
-                <button class="choice-chip" data-val="Heart Silhouette Cake">Heart Silhouette Cake</button>
-                <button class="choice-chip" data-val="Tea-Time Biscuit & Cookie Box">Tea-Time Biscuit & Cookie Box</button>
+                <button type="button" class="choice-chip is-selected" data-val="Classic Round Cake" data-serves="1 kg • Serves 10–12 guests">Classic Round Cake</button>
+                <button type="button" class="choice-chip" data-val="Two-Tier Milestone Cake" data-serves="2.5 kg+ • Serves 25–30 guests">Two-Tier Milestone Cake</button>
+                <button type="button" class="choice-chip" data-val="Heart Silhouette Cake" data-serves="1 kg • Serves 10–12 guests">Heart Silhouette Cake</button>
+                <button type="button" class="choice-chip" data-val="Tea-Time Biscuit & Cookie Box" data-serves="500g / 1kg • Assorted gift pack">Tea-Time Biscuit & Cookie Box</button>
               </div>
             </div>
 
             <div class="studio-step">
               <span class="studio-step__label">3. Sweetness & Finish</span>
               <div class="chip-group" data-group="finish">
-                <button class="choice-chip is-selected" data-val="Balanced Regular Sweetness">Balanced Regular Sweetness</button>
-                <button class="choice-chip" data-val="Mild / Less Sugar">Mild / Less Sugar</button>
-                <button class="choice-chip" data-val="Zero-Sugar / Sugar-Free">Zero-Sugar / Sugar-Free</button>
-                <button class="choice-chip" data-val="No-Fondant Whipped Cream">No-Fondant Whipped Cream</button>
+                <button type="button" class="choice-chip is-selected" data-val="Balanced Regular Sweetness">Balanced Regular Sweetness</button>
+                <button type="button" class="choice-chip" data-val="Mild / Less Sugar">Mild / Less Sugar</button>
+                <button type="button" class="choice-chip" data-val="Zero-Sugar / Sugar-Free">Zero-Sugar / Sugar-Free</button>
+                <button type="button" class="choice-chip" data-val="No-Fondant Whipped Cream">No-Fondant Whipped Cream</button>
               </div>
             </div>
           </div>
@@ -974,6 +1030,7 @@
               <li>Flavour: <strong id="prevFlavour">Saffron Rasmalai</strong></li>
               <li>Format: <strong id="prevStyle">Classic Round Cake</strong></li>
               <li>Preference: <strong id="prevFinish">Balanced Regular Sweetness</strong></li>
+              <li>Recommended Size: <strong id="prevServes">1 kg • Serves 10–12 guests</strong></li>
             </ul>
             <a id="studioWhatsappLink" href="https://wa.me/917893773458?text=Hi%20Rashmi!%20I%20put%20together%20a%20bake%20idea%20on%20your%20website%3A%20Saffron%20Rasmalai%2C%20Classic%20Round%20Cake%2C%20Balanced%20Regular%20Sweetness." target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content:center;">Share This Combo With Rashmi →</a>
           </div>
@@ -984,7 +1041,7 @@
     <!-- 4. CURATED BAKERY MENU (#menu) -->
     <section class="menu-section" id="menu">
       <!-- Hidden Easter Egg #2 -->
-      <button class="secret-cupcake" style="top:34px;right:32px;" data-secret="Fun fact: Our Homemade Karachi Biscuits are baked with pure butter and roasted cashews!" aria-label="Hidden sweet cupcake surprise" title="You found a secret cupcake!">
+      <button type="button" class="secret-cupcake" style="top:34px;right:32px;" data-secret="Fun fact: Our Homemade Karachi Biscuits are baked with pure butter and roasted cashews!" aria-label="Hidden sweet cupcake surprise" title="You found a secret cupcake!">
         <svg viewBox="0 0 64 64" fill="none">
           <path d="M18 35h28l-4 19H22l-4-19z" fill="#4A2B1D"/>
           <path d="M14 33c0-9 8-16 18-16s18 7 18 16H14z" fill="#9BC49E"/>
@@ -1005,17 +1062,19 @@
 
         <div class="menu-controls reveal">
           <div class="filter-bar" role="tablist">
-            <button class="filter-btn is-active" data-filter="all">All Bakes</button>
-            <button class="filter-btn" data-filter="signature">Classic & Fusion Cakes</button>
-            <button class="filter-btn" data-filter="theme">Celebration & Theme Cakes</button>
-            <button class="filter-btn" data-filter="biscuits">Biscuits, Cookies & Tea Cakes</button>
-            <button class="filter-btn" data-filter="sweets">Chocolates & Sweets</button>
+            <button type="button" class="filter-btn is-active" data-filter="all">All Bakes</button>
+            <button type="button" class="filter-btn" data-filter="signature">Classic & Fusion Cakes</button>
+            <button type="button" class="filter-btn" data-filter="theme">Celebration & Theme Cakes</button>
+            <button type="button" class="filter-btn" data-filter="biscuits">Biscuits, Cookies & Tea Cakes</button>
+            <button type="button" class="filter-btn" data-filter="sweets">Chocolates & Sweets</button>
           </div>
 
           <div class="search-box">
-            <input type="search" id="menuSearch" placeholder="Search Rasmalai, Karachi, Sugar-Free..." aria-label="Search bakes" />
+            <input type="text" id="menuSearch" placeholder="Search Rasmalai, Karachi, Sugar-Free..." aria-label="Search bakes" />
           </div>
         </div>
+
+        <div class="search-count" id="searchCount">Showing all 27 handcrafted items</div>
 
         <div class="menu-grid" id="menuGrid">
           <!-- 1 -->
@@ -1387,10 +1446,8 @@
           <!-- Floating Illustrated Baker's Whisk -->
           <div class="floating-whisk-wrap sway-tool" aria-hidden="true">
             <svg viewBox="0 0 110 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Wooden & Sage Handle -->
               <rect x="48" y="8" width="14" height="44" rx="7" fill="#244735"/>
               <rect x="46" y="46" width="18" height="8" rx="3" fill="#D68A38"/>
-              <!-- Wire Balloon Loops -->
               <path d="M51 54 C24 72, 26 116, 55 118 C84 116, 86 72, 59 54" stroke="#7A868E" stroke-width="2.5"/>
               <path d="M53 54 C34 74, 36 114, 55 118 C74 114, 76 74, 57 54" stroke="#9AA5AD" stroke-width="2.2"/>
               <path d="M55 54 L55 118" stroke="#626E75" stroke-width="2"/>
@@ -1470,23 +1527,19 @@
       </div>
     </section>
 
-    <!-- 6. THE BIRTHDAY SURPRISE MOMENT (BETWEEN COURSES/MENU & REVIEWS) -->
+    <!-- 6. THE BIRTHDAY SURPRISE MOMENT (BETWEEN COURSES & REVIEWS) -->
     <section class="birthday-moment-strip" aria-label="Birthday candle wish moment">
       <div class="container">
         <div class="birthday-moment-card reveal">
           <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;">
-            <button class="birthday-cake-btn" id="birthdayWishBtn" aria-label="Make a wish and blow out the birthday candles">
+            <button type="button" class="birthday-cake-btn" id="birthdayWishBtn" aria-label="Make a wish and blow out the birthday candles">
               <svg width="78" height="78" viewBox="0 0 90 90" fill="none">
-                <!-- Plate -->
                 <ellipse cx="45" cy="76" rx="34" ry="7" fill="#E6D2A8"/>
-                <!-- Cake Body -->
                 <rect x="20" y="46" width="50" height="28" rx="8" fill="#F7A1B8"/>
                 <path d="M20 52 Q28 62 36 52 Q45 64 54 52 Q62 62 70 52 L70 48 C70 43 20 43 20 48 Z" fill="#FFFDF9"/>
-                <!-- 3 Candles -->
                 <rect x="31" y="29" width="4" height="17" rx="2" fill="#D68A38"/>
                 <rect x="43" y="26" width="4" height="20" rx="2" fill="#244735"/>
                 <rect x="55" y="29" width="4" height="17" rx="2" fill="#C94A6A"/>
-                <!-- Flickering Flames -->
                 <path class="mini-flame" d="M33 19 C36 24, 36 28, 33 29 C30 28, 30 24, 33 19 Z" fill="#FFAE00"/>
                 <path class="mini-flame" d="M45 16 C48 21, 48 25, 45 26 C42 25, 42 21, 45 16 Z" fill="#FFAE00"/>
                 <path class="mini-flame" d="M57 19 C60 24, 60 28, 57 29 C54 28, 54 24, 57 19 Z" fill="#FFAE00"/>
@@ -1506,7 +1559,7 @@
     <!-- 7. REVIEWS & VISIT / CONTACT (#reviews & #contact) -->
     <section class="reviews-section" id="reviews">
       <!-- Hidden Easter Egg #3 -->
-      <button class="secret-cupcake" style="bottom:32px;right:28px;" data-secret="Sweet secret unlocked! Rashmi's signature Rasmalai cake is soaked in real saffron-cardamom milk." aria-label="Hidden sweet cupcake surprise" title="You found a secret cupcake!">
+      <button type="button" class="secret-cupcake" style="bottom:32px;right:28px;" data-secret="Sweet secret unlocked! Rashmi's signature Rasmalai cake is soaked in real saffron-cardamom milk." aria-label="Hidden sweet cupcake surprise" title="You found a secret cupcake!">
         <svg viewBox="0 0 64 64" fill="none">
           <path d="M18 35h28l-4 19H22l-4-19z" fill="#244735"/>
           <path d="M14 33c0-9 8-16 18-16s18 7 18 16H14z" fill="#FDE68A"/>
@@ -1615,278 +1668,284 @@
       <img id="lightboxImg" src="" alt="" />
       <div class="lightbox__bar">
         <strong id="lightboxCaption"></strong>
-        <button class="btn-secondary" id="closeLightbox">Close ✕</button>
+        <button type="button" class="btn-secondary" id="closeLightbox">Close ✕</button>
       </div>
     </div>
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 0. Auto-Healing Image Loader
-      document.querySelectorAll('img[data-src]').forEach((img) => {
-        const raw = img.getAttribute('data-src');
-        const candidates = ['./' + raw, './' + encodeURI(raw), './images/' + raw, './images/' + encodeURI(raw), raw];
-        let idx = 0;
-        const tryNext = () => { if (idx < candidates.length) img.src = candidates[idx++]; };
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. AUTO-HEALING IMAGE LOADER (Handles both spaced and unspaced parentheses)
+      document.querySelectorAll('img[data-src]').forEach(function (img) {
+        var raw = img.getAttribute('data-src');
+        var noSpaceParen = raw.replace(/\s+\(/g, '(');
+        var withSpaceParen = raw.replace(/(\d)\(/g, '$1 (');
+        var variants = Array.from(new Set([raw, noSpaceParen, withSpaceParen]));
+        var candidates = [];
+        variants.forEach(function (name) {
+          candidates.push('./' + name);
+          candidates.push('./' + encodeURI(name));
+          candidates.push('./images/' + name);
+          candidates.push(name);
+        });
+        var idx = 0;
+        var tryNext = function () {
+          if (idx < candidates.length) {
+            img.src = candidates[idx++];
+          }
+        };
         img.addEventListener('error', tryNext);
         tryNext();
       });
 
-      // 1. Gentle Bakery Sound Chimes
-      let soundOn = true;
-      const soundToggle = document.getElementById('soundToggle');
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      let ctx = null;
+      // 2. GENTLE BAKERY SOUND CHIMES
+      var soundOn = true;
+      var soundToggle = document.getElementById('soundToggle');
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      var audioCtx = null;
 
-      const playTone = (freq = 560, type = 'sine', duration = 0.14) => {
+      function playTone(freq, type, duration) {
         if (!soundOn || !AudioCtx) return;
-        if (!ctx) ctx = new AudioCtx();
-        if (ctx.state === 'suspended') ctx.resume();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.38, ctx.currentTime + duration);
-        gain.gain.setValueAtTime(0.07, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
-      };
+        try {
+          if (!audioCtx) audioCtx = new AudioCtx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq || 560, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime((freq || 560) * 1.38, audioCtx.currentTime + (duration || 0.14));
+          gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.14));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.14));
+        } catch (e) {}
+      }
 
-      soundToggle?.addEventListener('click', () => {
-        soundOn = !soundOn;
-        soundToggle.textContent = soundOn ? '🔔 Chimes: ON' : '🔕 Chimes: OFF';
-        soundToggle.setAttribute('aria-pressed', String(soundOn));
-        if (soundOn) playTone(660, 'triangle', 0.14);
-      });
+      if (soundToggle) {
+        soundToggle.addEventListener('click', function () {
+          soundOn = !soundOn;
+          soundToggle.textContent = soundOn ? '🔔 Chimes: ON' : '🔕 Chimes: OFF';
+          soundToggle.setAttribute('aria-pressed', String(soundOn));
+          if (soundOn) playTone(660, 'triangle', 0.14);
+        });
+      }
 
-      // 2. Top Scroll Progress Bar
-      const scrollProgress = document.getElementById('scrollProgress');
-      window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        if (scrollProgress) scrollProgress.style.width = pct + '%';
-      }, { passive: true });
+      // 3. BUILD SELF-CONTAINED 3D FACETED HERO CAKE (ZERO EXTERNAL CDN LAG)
+      (function buildHero3DCake() {
+        var rig = document.getElementById('hero3DCakeRig');
+        if (!rig) return;
 
-      // 3. Scroll Reveal Observer
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+        function createCylinderTier(radius, height, bottomY, colors, sides) {
+          var tier = document.createElement('div');
+          tier.className = 'cake-tier-ring';
+          tier.style.width = (radius * 2) + 'px';
+          tier.style.height = height + 'px';
+          tier.style.marginLeft = (-radius) + 'px';
+          tier.style.bottom = bottomY + 'px';
+
+          var sideWidth = (2 * Math.PI * radius) / sides + 1.5;
+          for (var i = 0; i < sides; i++) {
+            var angle = (i / sides) * 360;
+            var facet = document.createElement('div');
+            facet.style.position = 'absolute';
+            facet.style.width = sideWidth + 'px';
+            facet.style.height = height + 'px';
+            facet.style.left = (radius - sideWidth / 2) + 'px';
+            facet.style.top = '0';
+            facet.style.background = colors[i % colors.length];
+            facet.style.transform = 'rotateY(' + angle + 'deg) translateZ(' + radius + 'px)';
+            facet.style.backfaceVisibility = 'hidden';
+
+            // Chocolate drip accent on top edge of facet
+            var drip = document.createElement('div');
+            drip.style.width = '100%';
+            drip.style.height = (10 + (i % 3) * 7) + 'px';
+            drip.style.background = '#542F1E';
+            drip.style.borderRadius = '0 0 8px 8px';
+            facet.appendChild(drip);
+
+            // Piped pearl bead on bottom edge
+            var pearl = document.createElement('div');
+            pearl.style.position = 'absolute';
+            pearl.style.bottom = '-3px';
+            pearl.style.left = '50%';
+            pearl.style.width = '8px';
+            pearl.style.height = '8px';
+            pearl.style.marginLeft = '-4px';
+            pearl.style.borderRadius = '50%';
+            pearl.style.background = '#FFFDF9';
+            facet.appendChild(pearl);
+
+            tier.appendChild(facet);
           }
+
+          // Top Frosting Lid
+          var cap = document.createElement('div');
+          cap.className = 'cake-tier-cap';
+          cap.style.width = (radius * 2) + 'px';
+          cap.style.height = (radius * 2) + 'px';
+          cap.style.marginLeft = (-radius) + 'px';
+          cap.style.bottom = (bottomY + height - radius) + 'px';
+          cap.style.background = 'radial-gradient(circle, #FFFDF9 25%, ' + colors[0] + ' 100%)';
+          cap.style.transform = 'rotateX(90deg)';
+          cap.style.border = '2px solid #542F1E';
+
+          rig.appendChild(tier);
+          rig.appendChild(cap);
+        }
+
+        // Bottom Tier (Strawberry Rose) & Top Tier (Vanilla Ivory)
+        createCylinderTier(74, 58, 36, ['#F6B2C3', '#F3A4B8', '#F8C0CE'], 24);
+        createCylinderTier(50, 48, 94, ['#FFF7EA', '#FDEFD9', '#FFFBF3'], 20);
+
+        // Decorative Candles on Top Tier
+        [-16, 0, 16].forEach(function (offsetX, idx) {
+          var candle = document.createElement('div');
+          candle.style.position = 'absolute';
+          candle.style.width = '5px';
+          candle.style.height = '24px';
+          candle.style.left = '50%';
+          candle.style.marginLeft = (offsetX - 2.5) + 'px';
+          candle.style.bottom = '142px';
+          candle.style.background = 'linear-gradient(180deg, #FFFDF9, #D68A38)';
+          candle.style.borderRadius = '3px';
+          candle.style.transform = 'translateZ(' + (idx === 1 ? 12 : -8) + 'px)';
+
+          var flame = document.createElement('div');
+          flame.className = 'cake3d-candle-flame';
+          flame.style.position = 'absolute';
+          flame.style.top = '-9px';
+          flame.style.left = '-1px';
+          flame.style.width = '7px';
+          flame.style.height = '10px';
+          flame.style.borderRadius = '50% 50% 50% 50% / 60% 60% 40% 40%';
+          flame.style.background = 'radial-gradient(circle, #FFF7AE 20%, #FF9E00 85%)';
+          flame.style.boxShadow = '0 0 10px #FFAE00';
+          candle.appendChild(flame);
+
+          rig.appendChild(candle);
         });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      })();
 
-      // 4. Mobile Menu Toggle
-      const mobileToggle = document.getElementById('mobileToggle');
-      const mobileMenu = document.getElementById('mobileMenu');
-      mobileToggle?.addEventListener('click', () => {
-        const open = mobileMenu.classList.toggle('is-open');
-        mobileToggle.setAttribute('aria-expanded', String(open));
-        playTone(480, 'sine', 0.1);
-      });
-      mobileMenu?.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.remove('is-open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      // 5. HERO CONTINUOUSLY ROTATING 3D CELEBRATION CAKE (Three.js WebGL)
-      const initHero3DCake = () => {
-        const canvas = document.getElementById('heroCakeCanvas');
-        if (!canvas || typeof THREE === 'undefined') return;
-
-        const container = canvas.parentElement;
-        const scene = new THREE.Scene();
-
-        const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.1, 100);
-        camera.position.set(0, 3.6, 8.2);
-        camera.lookAt(0, 0.95, 0);
-
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.setSize(container.clientWidth, container.clientHeight);
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-        // Soft Boutique Bakery Lighting
-        const hemiLight = new THREE.HemisphereLight(0xFFFDF8, 0xE8C8B8, 1.05);
-        scene.add(hemiLight);
-
-        const keyLight = new THREE.DirectionalLight(0xFFF5E6, 1.15);
-        keyLight.position.set(4.5, 8, 5);
-        keyLight.castShadow = true;
-        keyLight.shadow.mapSize.width = 1024;
-        keyLight.shadow.mapSize.height = 1024;
-        scene.add(keyLight);
-
-        const rimLight = new THREE.PointLight(0xF8B4C6, 0.65, 16);
-        rimLight.position.set(-4, 3, -3);
-        scene.add(rimLight);
-
-        // Cake Group
-        const cakeGroup = new THREE.Group();
-        scene.add(cakeGroup);
-
-        // Soft Contact Shadow Disc underneath Stand
-        const shadowGeo = new THREE.CircleGeometry(2.55, 48);
-        const shadowMat = new THREE.MeshBasicMaterial({ color: 0x4A2B1D, transparent: true, opacity: 0.14 });
-        const shadowDisc = new THREE.Mesh(shadowGeo, shadowMat);
-        shadowDisc.rotation.x = -Math.PI / 2;
-        shadowDisc.position.y = -0.35;
-        cakeGroup.add(shadowDisc);
-
-        // Gold & Porcelain Cake Pedestal Stand
-        const standMat = new THREE.MeshStandardMaterial({ color: 0xFFFDF9, roughness: 0.25, metalness: 0.1 });
-        const goldMat = new THREE.MeshStandardMaterial({ color: 0xD9A33A, roughness: 0.28, metalness: 0.72 });
-
-        const pedestalFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.05, 0.35, 36), goldMat);
-        pedestalFoot.position.y = -0.15;
-        cakeGroup.add(pedestalFoot);
-
-        const plateMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 2.15, 0.14, 48), standMat);
-        plateMesh.position.y = 0.08;
-        plateMesh.receiveShadow = true;
-        cakeGroup.add(plateMesh);
-
-        const plateRim = new THREE.Mesh(new THREE.TorusGeometry(2.22, 0.04, 16, 48), goldMat);
-        plateRim.rotation.x = Math.PI / 2;
-        plateRim.position.y = 0.14;
-        cakeGroup.add(plateRim);
-
-        // Bottom Tier: Warm Blush Strawberry Cream
-        const bottomFrostMat = new THREE.MeshStandardMaterial({ color: 0xF5B5C5, roughness: 0.45, metalness: 0.04 });
-        const bottomTier = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.64, 1.15, 48), bottomFrostMat);
-        bottomTier.position.y = 0.72;
-        bottomTier.castShadow = true;
-        bottomTier.receiveShadow = true;
-        cakeGroup.add(bottomTier);
-
-        // Glossy Belgian Chocolate Drip Collar on Bottom Tier
-        const dripMat = new THREE.MeshStandardMaterial({ color: 0x542F1E, roughness: 0.22, metalness: 0.08 });
-        const dripTopCap = new THREE.Mesh(new THREE.CylinderGeometry(1.645, 1.645, 0.16, 48), dripMat);
-        dripTopCap.position.y = 1.24;
-        cakeGroup.add(dripTopCap);
-
-        for (let i = 0; i < 18; i++) {
-          const angle = (i / 18) * Math.PI * 2;
-          const dripLen = 0.22 + (i % 3) * 0.14;
-          const drip = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, dripLen, 8, 12), dripMat);
-          drip.position.set(Math.cos(angle) * 1.63, 1.2 - dripLen * 0.55, Math.sin(angle) * 1.63);
-          cakeGroup.add(drip);
-        }
-
-        // Top Tier: Silky Vanilla Ivory Cream
-        const topFrostMat = new THREE.MeshStandardMaterial({ color: 0xFFF7EA, roughness: 0.4, metalness: 0.03 });
-        const topTier = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.14, 0.98, 48), topFrostMat);
-        topTier.position.y = 1.78;
-        topTier.castShadow = true;
-        topTier.receiveShadow = true;
-        cakeGroup.add(topTier);
-
-        // Piped Cream Pearls around Both Tiers
-        const pearlMat = new THREE.MeshStandardMaterial({ color: 0xFFFDF9, roughness: 0.3 });
-        for (let i = 0; i < 28; i++) {
-          const a = (i / 28) * Math.PI * 2;
-          const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), pearlMat);
-          pearl.position.set(Math.cos(a) * 1.67, 0.21, Math.sin(a) * 1.67);
-          cakeGroup.add(pearl);
-        }
-        for (let i = 0; i < 22; i++) {
-          const a = (i / 22) * Math.PI * 2;
-          const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 14), goldMat);
-          pearl.position.set(Math.cos(a) * 1.16, 1.34, Math.sin(a) * 1.16);
-          cakeGroup.add(pearl);
-        }
-
-        // Fresh Strawberries & Cream Swirls Crown on Top
-        const berryMat = new THREE.MeshStandardMaterial({ color: 0xC83354, roughness: 0.35 });
-        const leafMat = new THREE.MeshStandardMaterial({ color: 0x2F5E44, roughness: 0.5 });
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2;
-          const berry = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 16), berryMat);
-          berry.rotation.x = Math.PI;
-          berry.position.set(Math.cos(a) * 0.72, 2.38, Math.sin(a) * 0.72);
-          cakeGroup.add(berry);
-
-          const leaf = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.03, 12), leafMat);
-          leaf.position.set(Math.cos(a) * 0.72, 2.52, Math.sin(a) * 0.72);
-          cakeGroup.add(leaf);
-        }
-
-        // Delicate Birthday Candles + Flickering Flames
-        const flames = [];
-        const flameMat = new THREE.MeshBasicMaterial({ color: 0xFFB703 });
-        for (let i = 0; i < 3; i++) {
-          const a = (i / 3) * Math.PI * 2;
-          const cx = Math.cos(a) * 0.26;
-          const cz = Math.sin(a) * 0.26;
-          const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.48, 12), goldMat);
-          candle.position.set(cx, 2.5, cz);
-          cakeGroup.add(candle);
-
-          const flame = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), flameMat);
-          flame.scale.set(0.8, 1.5, 0.8);
-          flame.position.set(cx, 2.82, cz);
-          cakeGroup.add(flame);
-          flames.push(flame);
-        }
-
-        // Responsive Resize
-        const handleResize = () => {
-          if (!container.clientWidth || !container.clientHeight) return;
-          camera.aspect = container.clientWidth / container.clientHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(container.clientWidth, container.clientHeight);
-        };
-        window.addEventListener('resize', handleResize);
-
-        // Continuous Smooth Elegance Rotation
-        let clock = new THREE.Clock();
-        const renderLoop = () => {
-          const t = clock.getElapsedTime();
-          cakeGroup.rotation.y = t * 0.42;
-          cakeGroup.position.y = Math.sin(t * 1.4) * 0.08;
-          flames.forEach((f, idx) => {
-            f.scale.y = 1.4 + Math.sin(t * 12 + idx) * 0.22;
-          });
-          renderer.render(scene, camera);
-          requestAnimationFrame(renderLoop);
-        };
-        renderLoop();
+      // 4. INTERACTIVE MIX & MATCH BAKE PLANNER (100% RELIABLE)
+      var bakeState = {
+        flavour: 'Saffron Rasmalai',
+        style: 'Classic Round Cake',
+        finish: 'Balanced Regular Sweetness',
+        serves: '1 kg • Serves 10–12 guests'
       };
-      initHero3DCake();
 
-      // 6. Confetti / Sprinkle Explosion Generator
-      const burstSprinkles = (originX = window.innerWidth / 2, originY = window.innerHeight / 2, count = 48) => {
-        const canvas = document.getElementById('celebrationCanvas');
+      function refreshBakePlanner() {
+        var titleEl = document.getElementById('previewTitle');
+        var flavEl = document.getElementById('prevFlavour');
+        var styleEl = document.getElementById('prevStyle');
+        var finEl = document.getElementById('prevFinish');
+        var servEl = document.getElementById('prevServes');
+        var waLink = document.getElementById('studioWhatsappLink');
+
+        if (titleEl) titleEl.textContent = bakeState.flavour + ' • ' + bakeState.style;
+        if (flavEl) flavEl.textContent = bakeState.flavour;
+        if (styleEl) styleEl.textContent = bakeState.style;
+        if (finEl) finEl.textContent = bakeState.finish;
+        if (servEl) servEl.textContent = bakeState.serves;
+        if (waLink) {
+          var text = 'Hi Rashmi! I put together a bake idea on your website: ' +
+            bakeState.flavour + ', ' + bakeState.style + ' (' + bakeState.serves + '), ' + bakeState.finish + '.';
+          waLink.href = 'https://wa.me/917893773458?text=' + encodeURIComponent(text);
+        }
+      }
+
+      document.querySelectorAll('.chip-group').forEach(function (group) {
+        var groupKey = group.getAttribute('data-group');
+        var chips = group.querySelectorAll('.choice-chip');
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.classList.remove('is-selected'); });
+            chip.classList.add('is-selected');
+            bakeState[groupKey] = chip.getAttribute('data-val');
+            if (groupKey === 'style' && chip.getAttribute('data-serves')) {
+              bakeState.serves = chip.getAttribute('data-serves');
+            }
+            refreshBakePlanner();
+            playTone(620, 'sine', 0.1);
+          });
+        });
+      });
+
+      // 5. LIVE SEARCH BAR & CATEGORY FILTERING (100% RELIABLE)
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var menuCards = document.querySelectorAll('.menu-card');
+      var searchInput = document.getElementById('menuSearch');
+      var searchCount = document.getElementById('searchCount');
+      var activeFilter = 'all';
+
+      function filterMenuItems() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var visibleTotal = 0;
+
+        menuCards.forEach(function (card) {
+          var category = card.getAttribute('data-category');
+          var catMatches = (activeFilter === 'all') || (category === activeFilter);
+          var textMatches = (!query) || (card.textContent.toLowerCase().indexOf(query) !== -1);
+          var show = catMatches && textMatches;
+          card.classList.toggle('is-hidden', !show);
+          if (show) visibleTotal++;
+        });
+
+        if (searchCount) {
+          searchCount.textContent = visibleTotal === 0
+            ? 'No matching bakes found — try searching "Cake", "Biscuit", or "Rasmalai".'
+            : 'Showing ' + visibleTotal + ' handcrafted ' + (visibleTotal === 1 ? 'item' : 'items');
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          activeFilter = btn.getAttribute('data-filter');
+          filterMenuItems();
+          playTone(560, 'sine', 0.09);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterMenuItems);
+        searchInput.addEventListener('keyup', filterMenuItems);
+      }
+
+      // 6. SPRINKLE & CONFETTI BURST ENGINE
+      function burstSprinkles(originX, originY, count) {
+        var canvas = document.getElementById('celebrationCanvas');
         if (!canvas) return;
-        const c = canvas.getContext('2d');
+        var c = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        const palette = ['#C94A6A', '#D68A38', '#244735', '#F48FB1', '#9BC49E', '#4A2B1D'];
-        const particles = Array.from({ length: count }, () => ({
-          x: originX,
-          y: originY,
-          vx: (Math.random() - 0.5) * 13,
-          vy: (Math.random() - 0.85) * 13,
-          w: Math.random() * 7 + 4,
-          h: Math.random() * 4 + 3,
-          rot: Math.random() * Math.PI,
-          vrot: (Math.random() - 0.5) * 0.25,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          life: 68
-        }));
+        var palette = ['#C94A6A', '#D68A38', '#244735', '#F48FB1', '#9BC49E', '#4A2B1D'];
+        var particles = [];
+        for (var i = 0; i < (count || 48); i++) {
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: (Math.random() - 0.5) * 13,
+            vy: (Math.random() - 0.85) * 13,
+            w: Math.random() * 7 + 4,
+            h: Math.random() * 4 + 3,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.25,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            life: 68
+          });
+        }
 
-        const tick = () => {
+        function tick() {
           c.clearRect(0, 0, canvas.width, canvas.height);
-          particles.forEach((p) => {
+          var alive = false;
+          particles.forEach(function (p) {
+            if (p.life <= 0) return;
+            alive = true;
             p.x += p.vx;
             p.y += p.vy;
             p.vy += 0.34;
@@ -1899,132 +1958,140 @@
             c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
             c.restore();
           });
-          if (particles.some((p) => p.life > 0)) requestAnimationFrame(tick);
+          if (alive) requestAnimationFrame(tick);
           else c.clearRect(0, 0, canvas.width, canvas.height);
-        };
-        tick();
-      };
-
-      // 3D Cupcake beside About -> Sprinkle surprise on click
-      document.getElementById('aboutCupcake')?.addEventListener('click', (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        burstSprinkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
-        playTone(720, 'triangle', 0.14);
-      });
-
-      // 7. THE BIRTHDAY SURPRISE MOMENT (Candle Blow + Celebration Burst)
-      const birthdayWishBtn = document.getElementById('birthdayWishBtn');
-      const birthdayHeading = document.getElementById('birthdayHeading');
-      const birthdaySub = document.getElementById('birthdaySub');
-      let wishMade = false;
-
-      birthdayWishBtn?.addEventListener('click', (e) => {
-        wishMade = !wishMade;
-        document.querySelectorAll('.mini-flame').forEach((f) => f.classList.toggle('is-blown', wishMade));
-        const rect = birthdayWishBtn.getBoundingClientRect();
-        if (wishMade) {
-          burstSprinkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
-          playTone(780, 'triangle', 0.2);
-          birthdayHeading.textContent = 'Wish made! May your celebration be extra sweet.';
-          birthdaySub.textContent = 'Tap the cake again anytime to relight the candles.';
-        } else {
-          playTone(540, 'sine', 0.12);
-          birthdayHeading.textContent = 'Celebrating someone special soon?';
-          birthdaySub.textContent = 'Tap the little birthday cake to make a wish and blow out the flickering candles.';
         }
-      });
+        tick();
+      }
 
-      // 8. THE SWEET DISCOVERY (Hidden Cupcake Easter Eggs)
-      const foundSecrets = new Set();
-      const discoveryToast = document.getElementById('discoveryToast');
-      const discoveryCount = document.getElementById('discoveryCount');
-      const discoveryText = document.getElementById('discoveryText');
-      let toastTimer = null;
+      // 3D Cupcake beside About -> Sprinkle burst
+      var aboutCupcake = document.getElementById('aboutCupcake');
+      if (aboutCupcake) {
+        aboutCupcake.addEventListener('click', function () {
+          var rect = aboutCupcake.getBoundingClientRect();
+          burstSprinkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 44);
+          playTone(720, 'triangle', 0.14);
+        });
+      }
 
-      document.querySelectorAll('.secret-cupcake').forEach((btn, idx) => {
-        btn.addEventListener('click', () => {
-          foundSecrets.add(idx);
+      // 7. BIRTHDAY CANDLE WISH MOMENT
+      var birthdayWishBtn = document.getElementById('birthdayWishBtn');
+      var birthdayHeading = document.getElementById('birthdayHeading');
+      var birthdaySub = document.getElementById('birthdaySub');
+      var wishMade = false;
+
+      if (birthdayWishBtn) {
+        birthdayWishBtn.addEventListener('click', function () {
+          wishMade = !wishMade;
+          document.querySelectorAll('.mini-flame').forEach(function (f) {
+            f.classList.toggle('is-blown', wishMade);
+          });
+          var rect = birthdayWishBtn.getBoundingClientRect();
+          if (wishMade) {
+            burstSprinkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
+            playTone(780, 'triangle', 0.2);
+            if (birthdayHeading) birthdayHeading.textContent = 'Wish made! May your celebration be extra sweet.';
+            if (birthdaySub) birthdaySub.textContent = 'Tap the cake again anytime to relight the candles.';
+          } else {
+            playTone(540, 'sine', 0.12);
+            if (birthdayHeading) birthdayHeading.textContent = 'Celebrating someone special soon?';
+            if (birthdaySub) birthdaySub.textContent = 'Tap the little birthday cake to make a wish and blow out the flickering candles.';
+          }
+        });
+      }
+
+      // 8. HIDDEN EASTER EGG CUPCAKES ("SWEET DISCOVERY")
+      var foundSecrets = {};
+      var foundCount = 0;
+      var discoveryToast = document.getElementById('discoveryToast');
+      var discoveryCount = document.getElementById('discoveryCount');
+      var discoveryText = document.getElementById('discoveryText');
+      var toastTimer = null;
+
+      document.querySelectorAll('.secret-cupcake').forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          if (!foundSecrets[idx]) {
+            foundSecrets[idx] = true;
+            foundCount++;
+          }
           btn.classList.add('is-found');
-          const rect = btn.getBoundingClientRect();
+          var rect = btn.getBoundingClientRect();
           burstSprinkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 55);
           playTone(760, 'triangle', 0.16);
 
-          discoveryCount.textContent = `${foundSecrets.size} / 3 Found`;
-          discoveryText.textContent = btn.dataset.secret;
-          discoveryToast.classList.add('is-shown');
+          if (discoveryCount) discoveryCount.textContent = foundCount + ' / 3 Found';
+          if (discoveryText) discoveryText.textContent = btn.getAttribute('data-secret');
+          if (discoveryToast) discoveryToast.classList.add('is-shown');
           clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => discoveryToast.classList.remove('is-shown'), 4400);
+          toastTimer = setTimeout(function () {
+            if (discoveryToast) discoveryToast.classList.remove('is-shown');
+          }, 4400);
         });
       });
 
-      // 9. Interactive Flavour & Occasion Planner
-      const state = { flavour: 'Saffron Rasmalai', style: 'Classic Round Cake', finish: 'Balanced Regular Sweetness' };
-      const updateStudio = () => {
-        document.getElementById('previewTitle').textContent = `${state.flavour} • ${state.style}`;
-        document.getElementById('prevFlavour').textContent = state.flavour;
-        document.getElementById('prevStyle').textContent = state.style;
-        document.getElementById('prevFinish').textContent = state.finish;
-        const msg = encodeURIComponent(`Hi Rashmi! I put together a bake idea on your website: ${state.flavour}, ${state.style}, ${state.finish}.`);
-        document.getElementById('studioWhatsappLink').href = `https://wa.me/917893773458?text=${msg}`;
-      };
-      document.querySelectorAll('.chip-group').forEach((group) => {
-        const key = group.dataset.group;
-        group.querySelectorAll('.choice-chip').forEach((chip) => {
-          chip.addEventListener('click', () => {
-            group.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('is-selected'));
-            chip.classList.add('is-selected');
-            state[key] = chip.dataset.val;
-            updateStudio();
-            playTone(620, 'sine', 0.1);
+      // 9. SCROLL PROGRESS, REVEAL & MOBILE MENU
+      var scrollProgress = document.getElementById('scrollProgress');
+      window.addEventListener('scroll', function () {
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        if (scrollProgress) scrollProgress.style.width = pct + '%';
+      }, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      var mobileToggle = document.getElementById('mobileToggle');
+      var mobileMenu = document.getElementById('mobileMenu');
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', function () {
+          var open = mobileMenu.classList.toggle('is-open');
+          mobileToggle.setAttribute('aria-expanded', String(open));
+          playTone(480, 'sine', 0.1);
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('is-open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
           });
         });
-      });
+      }
 
-      // 10. Category Filtering + Live Search
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const menuCards = document.querySelectorAll('.menu-card');
-      const searchInput = document.getElementById('menuSearch');
-      let activeFilter = 'all';
+      // 10. IMAGE LIGHTBOX
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var closeLightbox = document.getElementById('closeLightbox');
 
-      const applyFilters = () => {
-        const query = (searchInput?.value || '').trim().toLowerCase();
-        menuCards.forEach((card) => {
-          const catMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
-          const textMatch = !query || card.textContent.toLowerCase().includes(query);
-          card.classList.toggle('is-hidden', !(catMatch && textMatch));
-        });
-      };
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          activeFilter = btn.dataset.filter;
-          applyFilters();
-          playTone(560, 'sine', 0.09);
-        });
-      });
-      searchInput?.addEventListener('input', applyFilters);
-
-      // 11. Image Lightbox
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const lightboxCaption = document.getElementById('lightboxCaption');
-      const closeLightbox = document.getElementById('closeLightbox');
-
-      document.querySelectorAll('.menu-card__media').forEach((media) => {
-        media.addEventListener('click', () => {
-          const img = media.querySelector('img');
-          const title = media.parentElement.querySelector('h3')?.textContent || img.alt;
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
-          lightboxCaption.textContent = title;
-          lightbox.classList.add('is-open');
+      document.querySelectorAll('.menu-card__media').forEach(function (media) {
+        media.addEventListener('click', function () {
+          var img = media.querySelector('img');
+          var titleEl = media.parentElement.querySelector('h3');
+          if (lightboxImg && img) {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+          }
+          if (lightboxCaption) lightboxCaption.textContent = titleEl ? titleEl.textContent : '';
+          if (lightbox) lightbox.classList.add('is-open');
           playTone(720, 'triangle', 0.12);
         });
       });
-      closeLightbox?.addEventListener('click', () => lightbox.classList.remove('is-open'));
-      lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('is-open'); });
+
+      if (closeLightbox && lightbox) {
+        closeLightbox.addEventListener('click', function () { lightbox.classList.remove('is-open'); });
+        lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lightbox.classList.remove('is-open'); });
+      }
     });
   </script>
 </body>
